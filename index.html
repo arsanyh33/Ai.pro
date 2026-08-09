@@ -1,0 +1,2532 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" id="viewportMeta" content="width=device-width, initial-scale=1.0">
+<title>دليل مذاكرة مشروع Smart Route Agent | ذكاء اصطناعي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Almarai:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#010c1a; --bg2:#051020; --surface:#0a1828; --surface2:#0f1e35;
+  --line:rgba(80,140,220,.16); --line-strong:rgba(90,150,230,.32);
+  --text:#f2f3fd; --muted:#c0c8e0; --muted2:#8090b8;
+  --accent:#2d6bc4; --accent2:#c9870b; --secondary:#1a3d7c;
+  --green:#4f9d6e; --rose:#e05a6a; --violet:#7c6fe8;
+  --shadow: 0 10px 40px -12px rgba(0,8,30,.88);
+  --radius:14px; --fs-scale:1;
+  --font-display:'Cairo',sans-serif; --font-body:'Almarai',sans-serif; --font-mono:'JetBrains Mono',monospace;
+}
+html[data-theme="light"]{
+  --bg:#f4f8ff; --bg2:#e8f0fc; --surface:#ffffff; --surface2:#eef4ff;
+  --line:rgba(10,30,80,.10); --line-strong:rgba(10,30,80,.22);
+  --text:#02030d; --muted:#2a3a5c; --muted2:#4a5a7c;
+  --accent:#1a4d94; --accent2:#b8740a; --secondary:#2060a8;
+  --green:#1b8a52; --rose:#d63a50; --violet:#5b4fc4;
+  --shadow: 0 10px 30px -14px rgba(10,30,80,.16);
+}
+html{ font-size: calc(16px * var(--fs-scale)); }
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  background:
+    radial-gradient(var(--line) 1.4px, transparent 1.4px) 0 0/26px 26px,
+    radial-gradient(ellipse at 20% -10%, var(--bg2), var(--bg) 60%);
+  color:var(--text); font-family:var(--font-body); font-weight:500; font-size:1.0625rem; line-height:1.9; letter-spacing:.15px; min-height:100vh;
+  transition:background .3s, color .3s;
+}
+h1,h2,h3,h4{font-family:var(--font-display); font-weight:800; letter-spacing:.2px;}
+a{color:var(--accent);}
+::selection{background:var(--accent); color:var(--bg);}
+
+/* topbar */
+.topbar{position:sticky; top:0; z-index:50; backdrop-filter:blur(14px) saturate(140%); background:color-mix(in srgb, var(--bg) 82%, transparent);}
+.topbar::before{content:''; position:absolute; top:0; left:0; right:0; height:2.5px; background:linear-gradient(90deg, var(--accent), var(--accent2), var(--secondary), var(--accent)); background-size:250% 100%; animation:flow 9s ease infinite;}
+@keyframes flow{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+.topbar-inner{max-width:1180px; margin:0 auto; padding:14px 22px 10px; display:flex; align-items:center; gap:16px; flex-wrap:wrap;}
+.brand{display:flex; align-items:center; gap:10px; margin-left:auto}
+.brand .mark{width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg,var(--accent),var(--accent2)); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0;}
+.brand h1{font-size:1rem;}
+.brand span{color:var(--muted); font-size:0.75rem; font-weight:400; font-family:var(--font-body); display:block;}
+.theme-switch{position:relative; width:52px; height:30px; border-radius:100px; flex:none; border:1px solid var(--line-strong); background:var(--surface); cursor:pointer; padding:0;}
+.theme-switch:hover{border-color:var(--accent);}
+.theme-switch-thumb{position:absolute; top:2px; right:2px; width:24px; height:24px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff; display:flex; align-items:center; justify-content:center; transition:transform .3s cubic-bezier(.65,0,.35,1); font-size:.75rem;}
+html[data-theme="light"] .theme-switch-thumb{transform:translateX(-24px);}
+.fs-grp{display:flex; align-items:center; gap:5px;}
+.fs-btn{border:1px solid var(--line-strong); background:var(--surface); color:var(--text); border-radius:10px; width:32px; height:32px; cursor:pointer; font-family:var(--font-mono); font-weight:700; font-size:.85rem; display:flex; align-items:center; justify-content:center;}
+.fs-btn:hover{border-color:var(--accent); color:var(--accent);}
+.topbar-controls{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+
+.tabs{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; padding:8px; max-width:1180px; margin:0 auto 16px; background:color-mix(in srgb, var(--surface) 80%, transparent); backdrop-filter:blur(16px); border:1px solid var(--line-strong); border-radius:22px; box-shadow:0 10px 30px -14px rgba(0,0,10,.55);}
+.tab{flex:none; font-family:var(--font-display); font-weight:700; font-size:0.85rem; white-space:nowrap; padding:9px 16px; border-radius:100px; border:none; color:var(--muted); cursor:pointer; background:transparent; transition:.25s;}
+.tab:hover{color:var(--text);}
+.tab.active{color:#fff; background:linear-gradient(120deg,var(--accent),var(--accent2)); box-shadow:0 6px 18px -6px color-mix(in srgb, var(--accent) 65%, transparent);}
+
+main{max-width:1180px; margin:0 auto; padding:28px 22px 90px;}
+section{display:none; animation:fade .35s ease;}
+section.active{display:block;}
+@keyframes fade{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow);}
+.card + .card{margin-top:16px;}
+.section-head{margin-bottom:18px;}
+.eyebrow{font-family:var(--font-mono); font-size:0.72rem; color:var(--accent2); letter-spacing:1.5px; text-transform:uppercase; display:block; margin-bottom:6px;}
+.section-head h2{font-size:1.4rem;}
+.section-head p{color:var(--muted); margin-top:6px; font-size:0.92rem; max-width:74ch;}
+
+.hero{border-radius:18px; padding:36px 30px; position:relative; overflow:hidden; background:linear-gradient(160deg, var(--surface), var(--surface2)); border:1px solid var(--line); box-shadow:var(--shadow); margin-bottom:22px; text-align:center;}
+.hero h1{font-size:clamp(1.5rem,4vw,2.2rem); margin:10px 0 10px; background:linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;}
+.hero p{color:var(--muted); max-width:62ch; margin:0 auto; font-size:0.95rem;}
+.hero-stats{display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; justify-content:center;}
+.stat{background:color-mix(in srgb, var(--bg) 40%, transparent); border:1px solid var(--line); border-radius:12px; padding:12px 18px; min-width:110px;}
+.stat b{font-family:var(--font-mono); font-size:1.375rem; color:var(--accent); display:block;}
+.stat span{font-size:0.72rem; color:var(--muted);}
+
+.grid{display:grid; gap:14px;}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+@media(max-width:820px){.grid-2,.grid-3{grid-template-columns:1fr;}}
+
+.note{border-radius:10px; padding:14px 16px; font-size:0.86rem; border:1px solid; margin:14px 0; display:flex; gap:10px;}
+.note .ic{font-size:1rem; line-height:1.4;}
+.note.warn{border-color:color-mix(in srgb, var(--accent2) 45%, transparent); background:color-mix(in srgb, var(--accent2) 10%, transparent);}
+.note.info{border-color:color-mix(in srgb, var(--accent) 45%, transparent); background:color-mix(in srgb, var(--accent) 10%, transparent);}
+.note.tip{border-color:color-mix(in srgb, var(--green) 45%, transparent); background:color-mix(in srgb, var(--green) 10%, transparent);}
+.note.danger{border-color:color-mix(in srgb, var(--rose) 45%, transparent); background:color-mix(in srgb, var(--rose) 8%, transparent);}
+
+.badge{display:inline-flex; align-items:center; gap:5px; font-size:0.68rem; font-family:var(--font-display); font-weight:700; padding:3px 9px; border-radius:100px; white-space:nowrap;}
+.badge .bd{width:6px; height:6px; border-radius:50%; background:currentColor;}
+.badge.done{color:var(--green); background:color-mix(in srgb, var(--green) 15%, transparent); border:1px solid color-mix(in srgb, var(--green) 40%, transparent);}
+.badge.extra{color:var(--violet); background:color-mix(in srgb, var(--violet) 15%, transparent); border:1px solid color-mix(in srgb, var(--violet) 40%, transparent);}
+.badge.core{color:var(--accent2); background:color-mix(in srgb, var(--accent2) 15%, transparent); border:1px solid color-mix(in srgb, var(--accent2) 40%, transparent);}
+
+.sub-card{background:var(--surface2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:8px;}
+.sub-card h4{font-size:0.95rem; display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+.sub-card p{font-size:0.85rem; color:var(--muted);}
+
+.conditions-list{list-style:none; counter-reset:cond; display:flex; flex-direction:column; gap:16px;}
+.conditions-list li{counter-increment:cond; position:relative; padding-right:44px; font-size:0.94rem; line-height:1.85; color:var(--text);}
+.conditions-list li::before{content:counter(cond); position:absolute; right:0; top:0; width:30px; height:30px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff; font-family:var(--font-mono); font-weight:700; font-size:0.8rem; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.conditions-list li b{color:var(--accent2);}
+
+table{width:100%; border-collapse:collapse; font-size:0.85rem;}
+.table-wrap{overflow-x:auto; border-radius:10px; border:1px solid var(--line);}
+th, td{padding:11px 12px; text-align:right; border-bottom:1px solid var(--line); vertical-align:top;}
+thead th{background:var(--surface2); font-family:var(--font-display); font-weight:700; font-size:0.78rem; color:var(--muted); white-space:nowrap;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:color-mix(in srgb, var(--accent) 4%, transparent);}
+td.ok{color:var(--green); font-weight:700;}
+
+/* accordion for classes */
+.acc-list{display:flex; flex-direction:column; gap:10px;}
+.acc-item{background:var(--surface2); border:1px solid var(--line); border-radius:14px; overflow:hidden; transition:border-color .25s;}
+.acc-item.open{border-color:color-mix(in srgb, var(--accent) 55%, transparent);}
+.acc-q{width:100%; display:flex; align-items:center; gap:14px; background:none; border:none; cursor:pointer; padding:16px 18px; text-align:right; font-family:var(--font-display); font-weight:700; font-size:0.95rem; color:var(--text);}
+.acc-q:hover{color:var(--accent);}
+.acc-q-num{flex:none; width:30px; height:30px; border-radius:9px; background:var(--surface); border:1px solid var(--line-strong); display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:0.72rem; color:var(--muted);}
+.acc-item.open .acc-q-num{background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff; border-color:transparent;}
+.acc-q-text{flex:1; display:flex; flex-direction:column; gap:2px; text-align:right;}
+.acc-q-text small{font-family:var(--font-mono); font-weight:400; font-size:0.7rem; color:var(--muted); text-transform:none;}
+.acc-icon{flex:none; width:26px; height:26px; border-radius:50%; background:var(--surface); border:1px solid var(--line-strong); display:flex; align-items:center; justify-content:center; font-size:0.9rem; color:var(--accent); transition:transform .3s ease;}
+.acc-item.open .acc-icon{transform:rotate(45deg);}
+.acc-a{max-height:0; overflow:hidden; transition:max-height .4s ease;}
+.acc-a-inner{padding:2px 18px 22px; display:flex; flex-direction:column; gap:16px;}
+
+/* code list */
+.code-wrap{background:var(--bg); border:1px solid var(--line-strong); border-radius:12px; overflow:auto; max-height:520px;}
+.code-list{list-style:none; counter-reset:codeline; font-family:var(--font-mono); font-size:0.79rem; direction:ltr; text-align:left; line-height:1.65;}
+.code-list li{counter-increment:codeline; padding:0 14px 0 10px; white-space:pre; color:var(--text); border-right:2px solid transparent;}
+.code-list li::before{content:counter(codeline); display:inline-block; width:34px; margin-left:14px; color:var(--muted2); text-align:left; user-select:none;}
+.code-list li:hover{background:color-mix(in srgb, var(--accent) 8%, transparent);}
+.code-list li.hl{background:color-mix(in srgb, var(--accent2) 14%, transparent); border-right-color:var(--accent2);}
+
+.expl-block{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px;}
+.expl-block .lines{font-family:var(--font-mono); font-size:0.72rem; color:var(--accent2); margin-bottom:6px; display:block;}
+.expl-block p{font-size:0.88rem; color:var(--muted); line-height:1.85;}
+.expl-block p + p{margin-top:8px;}
+.expl-block b{color:var(--text);}
+.expl-block code{font-family:var(--font-mono); background:var(--surface2); padding:1px 6px; border-radius:5px; color:var(--accent2); font-size:0.85em; direction:ltr; display:inline-block;}
+
+/* journey / roadmap */
+.journey-path{display:flex; flex-direction:column; gap:0; margin-top:8px;}
+.j-step{display:flex; align-items:flex-start; gap:14px; padding-bottom:22px; position:relative;}
+.j-step:last-child{padding-bottom:0;}
+.j-step::before{content:''; position:absolute; right:15px; top:32px; bottom:-2px; width:2px; background:var(--line-strong);}
+.j-step:last-child::before{display:none;}
+.j-node{width:32px; height:32px; border-radius:50%; flex-shrink:0; z-index:1; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:13px; font-weight:700; border:2px solid var(--line-strong); background:var(--bg2); color:var(--muted);}
+.j-step.active .j-node{border-color:var(--accent); color:#fff; background:linear-gradient(135deg,var(--accent),var(--accent2));}
+.j-body{padding-top:3px;}
+.j-body b{display:block; font-size:15px; font-weight:700; margin-bottom:4px; font-family:var(--font-display);}
+.j-body p{font-size:13.5px; color:var(--muted); line-height:1.85;}
+.j-body ul{margin-top:6px; padding-right:18px; display:flex; flex-direction:column; gap:4px;}
+.j-body ul li{font-size:13px; color:var(--muted);}
+
+.qa-list{display:flex; flex-direction:column; gap:12px;}
+.qa-item{background:var(--surface2); border:1px solid var(--line); border-radius:12px; padding:14px 16px;}
+.qa-q{font-family:var(--font-display); font-weight:700; font-size:0.9rem; color:var(--accent2); margin-bottom:6px; display:flex; gap:8px;}
+.qa-a{font-size:0.87rem; color:var(--muted); line-height:1.85;}
+
+.checklist{display:flex; flex-direction:column; gap:8px;}
+.checklist li{list-style:none; display:flex; align-items:flex-start; gap:10px; font-size:0.88rem; color:var(--muted); line-height:1.7;}
+.checklist li::before{content:'✓'; flex:none; width:20px; height:20px; border-radius:50%; background:color-mix(in srgb, var(--green) 18%, transparent); color:var(--green); display:flex; align-items:center; justify-content:center; font-size:0.7rem; font-weight:700; margin-top:2px;}
+
+footer{max-width:1180px; margin:0 auto; padding:20px 22px 60px; color:var(--muted2); font-size:0.72rem; text-align:center;}
+
+/* ---------- device stage / frame ---------- */
+#deviceStage{display:block;}
+body.device-mobile #deviceStage, body.device-tablet #deviceStage{
+  display:flex; justify-content:center; padding:26px 0; background:var(--bg2); min-height:100vh;
+}
+body.device-mobile #appFrame{max-width:390px; border:1px solid var(--line-strong); border-radius:26px; box-shadow:0 24px 70px -10px rgba(0,0,0,.6); overflow:hidden; max-height:none; overflow-y:auto;}
+body.device-tablet #appFrame{max-width:768px; border:1px solid var(--line-strong); border-radius:18px; box-shadow:0 24px 70px -10px rgba(0,0,0,.6); overflow:hidden; max-height:none; overflow-y:auto;}
+body.device-laptop #appFrame{max-width:1180px; margin:0 auto;}
+body.device-auto #deviceStage{ padding:0; background:transparent; display:block; }
+body.device-auto #appFrame{
+  max-width:1180px; margin:0 auto;
+  border:none; border-radius:0; box-shadow:none;
+  overflow:visible; max-height:none;
+}
+body.device-mobile .tabs{margin:0 12px 14px;}
+body.device-mobile .topbar-inner{padding:12px;}
+body.device-mobile main{padding:18px 14px 60px;}
+body.device-mobile .fs-grp{display:none !important;}
+body.device-mobile .tabs{
+  flex-wrap:nowrap !important; overflow-x:auto !important;
+  justify-content:flex-start !important;
+  scrollbar-width:none; -webkit-overflow-scrolling:touch;
+  padding:5px 8px !important;
+}
+body.device-mobile .tabs::-webkit-scrollbar{ display:none; }
+body.device-mobile .tab{ flex-shrink:0 !important; }
+
+/* ---------- device preview modal ---------- */
+#devModalOverlay{
+  position:fixed; inset:0; z-index:99999; background:rgba(0,0,0,.72); backdrop-filter:blur(8px);
+  display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .3s ease;
+}
+#devModalOverlay.open{opacity:1; pointer-events:all;}
+#devModal{
+  background:var(--surface); border:1px solid var(--line-strong); border-radius:18px; padding:30px 26px 22px;
+  max-width:420px; width:90%; text-align:center; box-shadow:0 24px 70px rgba(0,0,0,.7);
+  transform:translateY(16px); transition:transform .3s ease;
+}
+#devModalOverlay.open #devModal{transform:translateY(0);}
+#devModal h3{font-size:1.125rem; margin-bottom:6px; background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;}
+#devModal p{font-size:0.8125rem; color:var(--muted); line-height:1.7; margin-bottom:20px;}
+.dev-options{display:flex; flex-direction:column; gap:10px; margin-bottom:16px;}
+.dev-btn{
+  display:flex; align-items:center; gap:14px; background:var(--surface2); border:1px solid var(--line); border-radius:12px;
+  padding:13px 15px; cursor:pointer; text-align:right; width:100%; transition:.2s; font-family:var(--font-body); color:var(--text);
+}
+.dev-btn:hover, .dev-btn.dev-highlight{border-color:var(--accent);}
+.dev-btn .dev-ico{font-size:1.625rem; flex:none;}
+.dev-btn .dev-txt h4{font-size:0.8438rem; margin-bottom:2px; font-family:var(--font-display);}
+.dev-btn .dev-txt p{font-size:0.7188rem; color:var(--muted); line-height:1.5; font-family:var(--font-body); font-weight:400;}
+.dev-close{font-size:0.75rem; color:var(--muted); cursor:pointer; text-decoration:underline; background:none; border:none; font-family:var(--font-body);}
+.dev-close:hover{color:var(--text);}
+#devFab{
+  position:fixed; bottom:22px; left:22px; width:48px; height:48px; border-radius:50%; z-index:9989;
+  background:linear-gradient(135deg,var(--accent),var(--accent2)); border:none; color:#fbfcfe; font-size:1.25rem; cursor:pointer;
+  box-shadow:0 6px 20px -4px rgba(0,0,0,.6); display:flex; align-items:center; justify-content:center; transition:transform .2s;
+}
+#devFab:hover{transform:scale(1.1);}
+</style>
+</head>
+<body>
+<div id="deviceStage">
+<div id="appFrame">
+<div class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-controls">
+      <button class="theme-switch" id="themeSwitch" title="تبديل الوضع الليلي/النهاري">
+        <span class="theme-switch-thumb" id="themeThumb">🌙</span>
+      </button>
+      <div class="fs-grp">
+        <button class="fs-btn" id="fsMinus">A-</button>
+        <button class="fs-btn" id="fsPlus">A+</button>
+      </div>
+    </div>
+    <div class="brand">
+      <div>
+        <h1>دليل مذاكرة المشروع</h1>
+        <span>Smart Route Agent — ذكاء اصطناعي</span>
+      </div>
+      <div class="mark">🤖</div>
+    </div>
+  </div>
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-tab="overview">نظرة عامة</button>
+    <button class="tab" data-tab="requirements">متطلبات الدكتور</button>
+    <button class="tab" data-tab="explain">شرح المشروع</button>
+    <button class="tab" data-tab="compare">المقارنة</button>
+    <button class="tab" data-tab="code">الكود بالتفصيل</button>
+    <button class="tab" data-tab="roadmap">خطة المذاكرة</button>
+    <button class="tab" data-tab="tips">نصايح ومناقشة</button>
+  </div>
+</div>
+
+<main>
+
+<!-- ======================= OVERVIEW ======================= -->
+<section id="overview" class="active">
+  <div class="hero">
+    <span class="eyebrow">AI Project · Faculty of Science, Alexandria University</span>
+    <h1>Smart Route Agent</h1>
+    <p>
+      Agent ذكي بيلاقي أحسن طريق بين مدينتين، مع الأخذ في الاعتبار توقع الازدحام المروري
+      اللي شبكة عصبية بتعمله. الملف ده مرجعك الكامل: شرح متطلبات الدكتور، شرح كل جزء
+      في المشروع، الكود كامل بالتفصيل، وخطة إزاي تذاكر وتجهز نفسك للمناقشة.
+    </p>
+    <div class="hero-stats">
+      <div class="stat"><b>11</b><span>كلاس Java</span></div>
+      <div class="stat"><b>670</b><span>سطر كود فعلي</span></div>
+      <div class="stat"><b>2</b><span>خوارزميات بحث</span></div>
+      <div class="stat"><b>86.25%</b><span>دقة الشبكة العصبية</span></div>
+      <div class="stat"><b>5/5</b><span>متطلبات الدكتور متغطية</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-head">
+      <span class="eyebrow">الفكرة في جملتين</span>
+      <h2>إيه اللي المشروع بيعمله؟</h2>
+    </div>
+    <p style="color:var(--muted); font-size:0.94rem; line-height:1.9;">
+      عندنا خريطة فيها 10 مدن مصرية متوصلة بطرق، كل طريق ليه بيانات تاريخية (متوسط عدد
+      سيارات، ساعة ذروة). شبكة عصبية بتتدرب تتوقع هل الطريق ده هيكون مزدحم في وقت معين ولا
+      لأ. لو توقعت إنه مزدحم، <b style="color:var(--text)">تكلفته بتزيد</b>، فخوارزميات
+      البحث (Dijkstra و A*) بتتجنبه تلقائي وتدور على طريق تاني. ده هو "الـ Agent الذكي":
+      بيدمج قرار الشبكة العصبية جوا قرار البحث نفسه، مش بيستخدمهم كحاجتين منفصلتين.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="section-head">
+      <span class="eyebrow">إزاي تستخدم الملف ده</span>
+      <h2>خريطة التنقل</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="sub-card">
+        <h4>📋 متطلبات الدكتور</h4>
+        <p>شرح مفصّل بأمثلة لكل نقطة من الخمس نقط اللي طلبها الدكتور، عشان تفهم "ليه" مش بس "إيه".</p>
+      </div>
+      <div class="sub-card">
+        <h4>🏗️ شرح المشروع</h4>
+        <p>بنية المشروع كاملة، القرارات التصميمية، وإزاي كل جزء بيتكلم مع التاني.</p>
+      </div>
+      <div class="sub-card">
+        <h4>🔗 المقارنة</h4>
+        <p>جدول صريح: كل متطلب ↔ اتنفذ فين بالظبط في الكود، وإيه اللي اتعمل زيادة عن المطلوب.</p>
+      </div>
+      <div class="sub-card">
+        <h4>💻 الكود بالتفصيل</h4>
+        <p>كل كلاس في المشروع، بالكود كامل، وشرح كل سطر/مجموعة سطور تحته مباشرة.</p>
+      </div>
+      <div class="sub-card">
+        <h4>🗺️ خطة المذاكرة</h4>
+        <p>روتماب خطوة بخطوة إزاي تذاكر المشروع من الصفر لحد ما تبقى جاهز للمناقشة.</p>
+      </div>
+      <div class="sub-card">
+        <h4>💡 نصايح ومناقشة</h4>
+        <p>أسئلة متوقعة من الدكتور مع إجابات جاهزة، ونصايح عملية للمناقشة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ======================= REQUIREMENTS ======================= -->
+<section id="requirements">
+  <div class="card">
+    <div class="section-head">
+      <span class="eyebrow">نص المطلوب من د. ياسر فؤاد</span>
+      <h2>الـ 5 متطلبات بالتفصيل</h2>
+      <p>ده نص المطلوب حرفياً من الصورة، وتحت كل نقطة شرح مفصّل ليه هي مطلوبة، وإيه معناها فعلياً، بمثال.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sub-card" style="background:var(--surface);">
+      <h4><span class="badge core"><span class="bd"></span>المطلوب 1</span> تطبيق خوارزميتين بحث مختلفتين (Implementation of two different search techniques)</h4>
+      <p style="font-size:0.9rem; color:var(--text); line-height:1.9;">
+        "خوارزمية بحث" في الذكاء الاصطناعي معناها طريقة منظمة لاستكشاف مجموعة من الاحتمالات
+        (هنا: طرق على خريطة) عشان توصل لهدف معين بأقل تكلفة. المشكلة إنك لو استخدمت خوارزمية
+        واحدة بس، الدكتور مش هيقدر يشوف إنك فاهم إن فيه أكتر من أسلوب للبحث، ولا تقدر تقارن
+        مميزات وعيوب كل أسلوب.
+      </p>
+      <p style="font-size:0.9rem; color:var(--muted); line-height:1.9;">
+        الفرق الجوهري بين نوعين من خوارزميات البحث:
+      </p>
+      <ul style="padding-right:20px; display:flex; flex-direction:column; gap:6px; font-size:0.88rem; color:var(--muted);">
+        <li><b style="color:var(--text)">Uninformed Search (بحث أعمى)</b> — بيفحص كل الاتجاهات المتاحة من غير أي "حدس" عن مكان الهدف. مثاله في المشروع: <span class="badge extra">Dijkstra</span></li>
+        <li><b style="color:var(--text)">Informed Search (بحث موجَّه)</b> — بيستخدم معلومة إضافية (heuristic) عشان يتوجه ناحية الهدف بذكاء. مثاله في المشروع: <span class="badge extra">A*</span></li>
+      </ul>
+      <div class="note info">
+        <span class="ic">💡</span>
+        <span><b>مثال مبسط:</b> لو انت في القاهرة وعايز توصل الإسكندرية، البحث الأعمى (Dijkstra) هيفحص كل الطرق حواليك بالتساوي حتى لو بتوديك لأسوان بالغلط، أما البحث الموجَّه (A*) عنده "بوصلة" بتقوله الإسكندرية شمال، فبيدي أولوية للطرق اللي شمال. البوصلة دي هي الـ heuristic.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sub-card" style="background:var(--surface);">
+      <h4><span class="badge core"><span class="bd"></span>المطلوب 2</span> مقارنة أداء الخوارزميتين (Comparison of their performance)</h4>
+      <p style="font-size:0.9rem; color:var(--text); line-height:1.9;">
+        مش كفاية إنك تطبق خوارزميتين، لازم توضح فعلياً إيه الفرق بينهم على أرض الواقع، بمعايير
+        (Evaluation Criteria) واضحة ومنطقية، مش كلام عام.
+      </p>
+      <p style="font-size:0.9rem; color:var(--muted); line-height:1.9;">المعايير القياسية المستخدمة لمقارنة خوارزميات البحث:</p>
+      <ul style="padding-right:20px; display:flex; flex-direction:column; gap:6px; font-size:0.88rem; color:var(--muted);">
+        <li><b style="color:var(--text)">عدد العُقد المستكشَفة (Nodes Explored)</b> — كل ما الرقم أقل، كل ما الخوارزمية أذكى في اختيار مسارها</li>
+        <li><b style="color:var(--text)">الوقت المستغرق (Time)</b> — بالميلي ثانية، مؤشر على السرعة الفعلية</li>
+        <li><b style="color:var(--text)">تكلفة المسار النهائي (Path Cost)</b> — عشان تتأكد إن الاتنين وصلوا لنفس الحل الأمثل (Optimal)</li>
+      </ul>
+      <div class="note tip">
+        <span class="ic">✅</span>
+        <span><b>مثال حقيقي من المشروع:</b> رحلة القاهرة → المنصورة: Dijkstra فحص 7 عُقد وأخد 6.5 ميلي ثانية تقريباً، A* فحص 4 عُقد بس وأخد أقل من 1 ميلي ثانية — والاتنين وصلوا لنفس التكلفة (178.0)، يعني A* أسرع من غير ما يضحي بجودة الحل.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sub-card" style="background:var(--surface);">
+      <h4><span class="badge core"><span class="bd"></span>المطلوب 3</span> تصميم وتدريب شبكة عصبية للتصنيف (Design and training of a Neural Network for a classification task)</h4>
+      <p style="font-size:0.9rem; color:var(--text); line-height:1.9;">
+        "Classification" معناها إن الشبكة بتاخد مدخلات وتحط الموقف في فئة (Class) من فئتين
+        أو أكتر — هنا الفئتين هما "مزدحم" أو "سالك" (Binary Classification). المطلوب هنا
+        جزئين: <b>تصميم</b> بنية الشبكة (كام طبقة، كام نيورون)، و<b>تدريب</b> فعلي على بيانات
+        (مش أوزان عشوائية ثابتة).
+      </p>
+      <p style="font-size:0.9rem; color:var(--muted); line-height:1.9;">بنية الشبكة في المشروع:</p>
+      <div class="note info">
+        <span class="ic">🧠</span>
+        <span>
+          <b>3 مدخلات</b> (الساعة، نوع اليوم، عدد السيارات) → <b>طبقة مخفية 6 نيورونات</b>
+          (sigmoid) → <b>مخرج واحد</b> (احتمال الازدحام بين 0 و1). التدريب بـ Backpropagation
+          يدوي بالكامل (من غير TensorFlow أو أي مكتبة)، على 400 عينة بيانات صناعية، لمدة 6000 epoch.
+        </span>
+      </div>
+      <div class="note tip">
+        <span class="ic">💡</span>
+        <span><b>مثال:</b> مدخل [الساعة=8 صباحاً → 0.35، يوم شغل → 0، عدد سيارات 1600 → 0.8] بيدخل الشبكة، وبيطلع مخرج زي 0.92 → أكبر من 0.5 → الطريق ده "مزدحم".</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sub-card" style="background:var(--surface);">
+      <h4><span class="badge core"><span class="bd"></span>المطلوب 4</span> تكامل بين البحث والتصنيف (Integration of the search and classification components within the intelligent agent)</h4>
+      <p style="font-size:0.9rem; color:var(--text); line-height:1.9;">
+        ده أهم متطلب في المشروع كله، ولازم تكون قادر توضحه كويس. "التكامل" معناه إن الشبكة
+        العصبية <b>مش</b> شغالة لوحدها وبتطبع نتيجة وخلاص (ده كان يبقى مجرد "تصنيف منفصل"،
+        مش Agent ذكي). لازم يكون فيه نقطة واحدة واضحة في الكود بيتحول فيها قرار الشبكة
+        (مزدحم/سالك) لحاجة بتأثر فعلياً على قرار البحث.
+      </p>
+      <div class="note info">
+        <span class="ic">🔗</span>
+        <span><b>إزاي حصل في المشروع:</b> لو الشبكة قالت "مزدحم"، تكلفة الطريق بتتضاعف ×1.8 قبل ما تدخل لحساب Dijkstra/A*. يعني نفس السطر اللي بيحسب "تكلفة الخطوة" جوا خوارزمية البحث، بينده على الشبكة العصبية الأول.</span>
+      </div>
+      <div class="note tip">
+        <span class="ic">✅</span>
+        <span><b>الدليل العملي (Integration Demo):</b> نفس رحلة القاهرة→المنصورة، الساعة 8 صباحاً بتاخد طريق طنطا (178.0)، الساعة 2 فجراً بتاخد طريق الزقازيق (158.0) — نفس الخوارزمية، نفس المدينتين، بس القرار اتغيّر بسبب توقع الازدحام. ده الإثبات إن التصنيف فعلاً بيغيّر قرار البحث مش مجرد رقم بيتطبع.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sub-card" style="background:var(--surface);">
+      <h4><span class="badge core"><span class="bd"></span>المطلوب 5</span> تقييم ومناقشة النتائج (Evaluation and discussion of the obtained results)</h4>
+      <p style="font-size:0.9rem; color:var(--text); line-height:1.9;">
+        ده المتطلب الوحيد اللي <b style="color:var(--rose)">مينفعش الكود يعمله لوحده</b> —
+        لازم أنت تكتبه بنفسك في التقرير. الكود بيطبع الأرقام (دقة التدريب، عدد العُقد، الوقت،
+        التكلفة)، لكن "المناقشة" معناها إنك تفسر <b>ليه</b> الأرقام دي طلعت كده.
+      </p>
+      <p style="font-size:0.9rem; color:var(--muted); line-height:1.9;">أسئلة لازم تجاوب عليها في المناقشة:</p>
+      <ul style="padding-right:20px; display:flex; flex-direction:column; gap:6px; font-size:0.88rem; color:var(--muted);">
+        <li>ليه A* فحص عُقد أقل من Dijkstra؟ (لأنه عنده heuristic بيوجهه للهدف)</li>
+        <li>هل الاتنين دايماً بيوصلوا لنفس التكلفة؟ (أيوه، طالما الـ heuristic "admissible" — يعني متبالغش في تقدير المسافة المتبقية)</li>
+        <li>هل دقة 86.25% كويسة؟ ليه مش 100%؟ (فيه noise عشان الشبكة تتعلم نمط مش قاعدة رياضية جامدة، فده متوقع ومقصود)</li>
+        <li>إيه حدود المشروع؟ (بيانات صناعية مش حقيقية، خريطة صغيرة 10 مدن، الازدحام بيتحسب على عاملين بس)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<!-- ======================= EXPLAIN ======================= -->
+<section id="explain">
+  <div class="card">
+    <div class="section-head">
+      <span class="eyebrow">Package Structure</span>
+      <h2>بنية المشروع كاملة</h2>
+      <p>11 كلاس موزعين على 3 مجموعات وظيفية واضحة، بالإضافة لاستثناء مخصص ونقطة تشغيل.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>المجموعة</th><th>الكلاسات</th><th>مسؤوليتها</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge core"><span class="bd"></span>تمثيل الخريطة</span></td><td class="code" style="direction:ltr; text-align:left;">City, Road, CityGraph</td><td>تخزين المدن والطرق والعلاقة بينهم (Adjacency List)</td></tr>
+          <tr><td><span class="badge core"><span class="bd"></span>البحث</span></td><td class="code" style="direction:ltr; text-align:left;">AbstractSearch, DijkstraSearch, AStarSearch, SearchResult</td><td>إيجاد أفضل مسار ومقارنة الأداء</td></tr>
+          <tr><td><span class="badge core"><span class="bd"></span>التصنيف</span></td><td class="code" style="direction:ltr; text-align:left;">NeuralNetwork, TrafficClassifier</td><td>توقع الازدحام وتحويله لتكلفة فعلية (التكامل)</td></tr>
+          <tr><td><span class="badge extra"><span class="bd"></span>البنية التحتية</span></td><td class="code" style="direction:ltr; text-align:left;">RouteAgentException, Main</td><td>معالجة الأخطاء ونقطة التشغيل (قائمة Console)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-head">
+      <span class="eyebrow">تدفق البيانات</span>
+      <h2>إزاي الأجزاء بتتكلم مع بعضها؟</h2>
+    </div>
+    <div class="journey-path">
+      <div class="j-step active">
+        <div class="j-node">1</div>
+        <div class="j-body">
+          <b>Main يبني الخريطة</b>
+          <p><code>CityGraph</code> بيتملى بـ 10 مدن مصرية وطرق بينهم، وكل طريق معاه بيانات تاريخية (متوسط سيارات + ساعة ذروة).</p>
+        </div>
+      </div>
+      <div class="j-step active">
+        <div class="j-node">2</div>
+        <div class="j-body">
+          <b>الشبكة العصبية بتتدرب مرة واحدة</b>
+          <p><code>TrafficClassifier</code> بيولّد 400 عينة بيانات صناعية ويدرب <code>NeuralNetwork</code> عليها 6000 مرة، قبل ما المستخدم يعمل أي حاجة أصلاً.</p>
+        </div>
+      </div>
+      <div class="j-step active">
+        <div class="j-node">3</div>
+        <div class="j-body">
+          <b>المستخدم بيطلب مسار (Dijkstra أو A*)</b>
+          <p>الخوارزمية بتبدأ تفحص الطرق الخارجة من كل مدينة، وعشان تحسب "تكلفة" كل طريق، بتنده على <code>classifier.edgeCost(road, hour, dayType)</code>.</p>
+        </div>
+      </div>
+      <div class="j-step active">
+        <div class="j-node">4</div>
+        <div class="j-body">
+          <b>نقطة التكامل: التصنيف بيغيّر التكلفة</b>
+          <p><code>edgeCost()</code> بينده على <code>isCongested()</code> (اللي بتستخدم الشبكة العصبية) — لو مزدحم، التكلفة ×1.8، لو سالك، التكلفة زي ما هي.</p>
+        </div>
+      </div>
+      <div class="j-step active">
+        <div class="j-node">5</div>
+        <div class="j-body">
+          <b>خوارزمية البحث بتكمل على التكلفة الجديدة</b>
+          <p>الـ Priority Queue بترتب المدن حسب التكلفة (المتأثرة بالازدحام)، فالطريق المزدحم بقى "أغلى" فالخوارزمية بتميل تتجنبه لو فيه بديل.</p>
+        </div>
+      </div>
+      <div class="j-step active">
+        <div class="j-node">6</div>
+        <div class="j-body">
+          <b>SearchResult بيرجع النتيجة</b>
+          <p>المسار، التكلفة الكلية، عدد العُقد المستكشَفة، والوقت — جاهزين للطباعة أو للمقارنة بين الخوارزميتين.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-head">
+      <span class="eyebrow">قرارات تصميمية مهمة</span>
+      <h2>ليه اتعمل كده مش غيره؟</h2>
+    </div>
+    <div class="grid grid-2">
+      <div class="sub-card">
+        <h4>🧬 ليه AbstractSearch abstract class؟</h4>
+        <p>Dijkstra و A* عندهم كود مشترك 100% (بناء المسار من cameFrom، وكلاس Node المساعد). لو كتبناه في الاتنين، هيبقى فيه تكرار كود حرفي (بيخالف مبدأ DRY). الحل: نحطه مرة واحدة في أب مشترك، وكل خوارزمية تورث منه وتضيف بس الجزء المختلف (طريقة حساب الأولوية).</p>
+      </div>
+      <div class="sub-card">
+        <h4>🎯 ليه الـ Polymorphism هنا مفيد؟</h4>
+        <p>الـ Main بيقدر يكتب <code>AbstractSearch algo = new DijkstraSearch();</code> وبعدين <code>algo.findPath(...)</code> من غير ما يعرف تفاصيل التنفيذ. لو غيرنا النوع لـ <code>new AStarSearch()</code>، نفس السطر شغال زي ما هو — ده أساس إعادة استخدام الكود في OOP.</p>
+      </div>
+      <div class="sub-card">
+        <h4>🧠 ليه NeuralNetwork و TrafficClassifier كلاسين منفصلين؟</h4>
+        <p><code>NeuralNetwork</code> آلة رياضية عمياء (مش عارفة هي بتصنف زحمة ولا أي حاجة تانية، بتشتغل بأرقام بس). <code>TrafficClassifier</code> هو اللي بيدّيها معنى (بيانات الزحمة، الـ labels، تفسير النتيجة). الفصل ده بيخلي الشبكة قابلة لإعادة الاستخدام لأي مشكلة تصنيف تانية.</p>
+      </div>
+      <div class="sub-card">
+        <h4>⚠️ ليه Exception مخصص بدل null أو -1؟</h4>
+        <p>لو <code>getCity()</code> رجعت <code>null</code> لما المدينة مش موجودة، وأي حد نسي يتأكد من القيمة دي، هياخد <code>NullPointerException</code> غامضة في مكان تاني بعيد عن مصدر المشكلة. الـ Exception المخصص بيدي رسالة واضحة فوراً مكان الغلط.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-head">
+      <span class="eyebrow">Neural Network — تفصيل إضافي</span>
+      <h2>إزاي الشبكة بتتعلم بالظبط؟</h2>
+    </div>
+    <p style="font-size:0.9rem; color:var(--muted); line-height:1.9;">
+      التدريب بيتم بخطوتين متكررتين لكل مثال، 6000 مرة على الـ 400 عينة:
+    </p>
+    <ol style="padding-right:22px; display:flex; flex-direction:column; gap:10px; font-size:0.88rem; color:var(--muted); margin-top:10px;">
+      <li><b style="color:var(--text)">Forward Pass (تمرير للأمام):</b> المدخلات بتتضرب في الأوزان، بتتجمع، وبتتمرر على دالة <code>sigmoid</code> (بتحول أي رقم لقيمة بين 0 و1) — مرة للطبقة المخفية، ومرة تانية للمخرج النهائي.</li>
+      <li><b style="color:var(--text)">Backpropagation (انتشار للخلف):</b> بيتحسب الفرق بين المخرج الفعلي والمتوقع (Error)، وبيترجع للخلف طبقة طبقة يعدّل كل وزن بمقدار صغير (<code>learningRate = 0.5</code>) في الاتجاه اللي يقلل الخطأ.</li>
+    </ol>
+    <div class="note warn">
+      <span class="ic">⚠️</span>
+      <span>مفيش بيانات ازدحام حقيقية متاحة، فاتعمل توليد بيانات صناعية (Synthetic Data) بقاعدة بسيطة + نسبة عشوائية (noise)، عشان الشبكة تتعلم "نمط" مش "معادلة رياضية جامدة". ده سبب إن الدقة 86.25% مش 100% — وده مقصود ومتوقع، مش عيب.</span>
+    </div>
+  </div>
+</section>
+<!-- ======================= COMPARE ======================= -->
+<section id="compare">
+  <div class="card">
+    <div class="section-head">
+      <span class="eyebrow">Requirement ↔ Implementation</span>
+      <h2>جدول المقارنة: المطلوب مقابل المنفَّذ</h2>
+      <p>كل متطلب من متطلبات الدكتور، اتنفذ إزاي بالظبط، وفين بالضبط في الكود (كلاس/ميثود).</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>المتطلب</th><th>اتنفذ إزاي</th><th>فين في الكود</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>خوارزميتين بحث مختلفتين</td>
+            <td>Dijkstra (Uninformed) و A* (Informed بـ heuristic)، الاتنين وارثين من نفس الأب ومطبقين نفس العقد</td>
+            <td class="code" style="direction:ltr; text-align:left;">DijkstraSearch.java<br>AStarSearch.java<br>AbstractSearch.java</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>مقارنة الأداء</td>
+            <td>تشغيل الاتنين على نفس الرحلة، وطباعة عدد العُقد، الوقت، والتكلفة جنب بعض</td>
+            <td class="code" style="direction:ltr; text-align:left;">SearchResult.java<br>Main.runComparison()</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>تصميم وتدريب شبكة عصبية</td>
+            <td>شبكة from scratch (3→6→1) بـ sigmoid و backpropagation يدوي، مدربة على 400 عينة صناعية</td>
+            <td class="code" style="direction:ltr; text-align:left;">NeuralNetwork.java<br>TrafficClassifier.java</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>تكامل البحث والتصنيف</td>
+            <td>توقع الازدحام بيتحول لعامل ضرب ×1.8 على تكلفة الطريق، وبيدخل مباشرة في حساب البحث</td>
+            <td class="code" style="direction:ltr; text-align:left;">TrafficClassifier.edgeCost()</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>تقييم ومناقشة النتائج</td>
+            <td>الكود بيطبع كل الأرقام اللازمة (دقة، عُقد، وقت، تكلفة) — <b style="color:var(--rose)">المناقشة الكتابية عليك انت</b></td>
+            <td class="code" style="direction:ltr; text-align:left;">TrafficClassifier.checkAccuracy()<br>SearchResult.printSummary()</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-head">
+      <span class="eyebrow">زيادة عن المطلوب</span>
+      <h2>حاجات مش مطلوبة من الدكتور بس اتحطت</h2>
+      <p>دي مش من الخمس نقط، بس بتوضح استخدامك لخوارزميات كلاسيكية غير الـ AI، ولازم تعرف تفرّق بينهم وبين المطلوب الأساسي وقت المناقشة.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="sub-card">
+        <h4><span class="badge extra"><span class="bd"></span>زيادة</span> Selection Sort</h4>
+        <p>ترتيب المدن أبجدياً — خوارزمية ترتيب كلاسيكية (مش AI)، موجودة في <code>CityGraph.sortCities()</code></p>
+      </div>
+      <div class="sub-card">
+        <h4><span class="badge extra"><span class="bd"></span>زيادة</span> Binary Search</h4>
+        <p>البحث عن مدينة بالاسم بعد الترتيب — في <code>CityGraph.binarySearchCity()</code>، لازم الليستة تبقى متترتبة الأول</p>
+      </div>
+      <div class="sub-card">
+        <h4><span class="badge extra"><span class="bd"></span>زيادة</span> Custom Exceptions</h4>
+        <p>معالجة أخطاء نظيفة بدل null/-1 — <code>RouteAgentException</code> بحالتين: مدينة مش موجودة، أو مفيش مسار</p>
+      </div>
+      <div class="sub-card">
+        <h4><span class="badge extra"><span class="bd"></span>زيادة</span> Seeded Random</h4>
+        <p>الـ Random في الشبكة والتصنيف بـ seed ثابت (42 و7)، فالنتايج بتتكرر بنفس الشكل في كل تشغيل — مفيد لو الدكتور شغّل المشروع بنفسه</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ======================= CODE ======================= -->
+<section id="code">
+<div class="card">
+  <div class="section-head">
+    <span class="eyebrow">Full Source + Line-by-line</span>
+    <h2>الكود كامل + شرح كل كلاس بالتفصيل</h2>
+    <p>دوس على أي كلاس تحت عشان تفتحه: هتلاقي الكود كامل جوا صندوق أسود قابل للسكرول، وتحته شرح كل جزء مهم في الكود. الشرح مرتب بمجموعات سطور منطقية (مش سطر سطر حرفي للأقواس الفاضية)، عشان يكون مفيد فعلاً مش تكرار شكلي.</p>
+  </div>
+</div>
+<div class="card">
+<div class="acc-list" id="codeAcc">
+<div class="acc-item">
+  <button class="acc-q" onclick="toggleAcc(this)">
+    <span class="acc-q-num">01</span>
+    <span class="acc-q-text">City.java <small>كلاس بيانات — بيمثل مدينة على الخريطة</small></span>
+    <span class="acc-icon">+</span>
+  </button>
+  <div class="acc-a">
+    <div class="acc-a-inner">
+      <div class="code-wrap">
+<ol class="code-list">
+<li>package com.mycompany.trafficai;</li>
+<li>&nbsp;</li>
+<li>// كلاس City بيمثل مدينة (عقدة) على الخريطة</li>
+<li>// بيحتفظ بإحداثيات بسيطة x و y بنستخدمها في حساب المسافة المستقيمة بين مدينتين،</li>
+<li>// والمسافة دي بنستخدمها بعدين كـ heuristic function (h(n)) في خوارزمية A*</li>
+<li>public class City {</li>
+<li>&nbsp;</li>
+<li>    private String name;</li>
+<li>    private double x;</li>
+<li>    private double y;</li>
+<li>&nbsp;</li>
+<li>    // الكونستركتور: بيبني مدينة جديدة بالاسم والإحداثيات بتاعتها</li>
+<li>    public City(String name, double x, double y) {</li>
+<li>        this.name = name;</li>
+<li>        this.x    = x;</li>
+<li>        this.y    = y;</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // ==============================</li>
+<li>    //   المسافة / الـ Heuristic</li>
+<li>    // ==============================</li>
+<li>&nbsp;</li>
+<li>    // بتحسب المسافة المستقيمة (خط مستقيم) بين المدينة دي ومدينة تانية</li>
+<li>    // القيمة دي هي اللي بتتستخدم كـ h(n) جوا خوارزمية A*</li>
+<li>    public double distanceTo(City other) {</li>
+<li>        double dx = this.x - other.x;</li>
+<li>        double dy = this.y - other.y;</li>
+<li>        return Math.sqrt(dx * dx + dy * dy);</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // ==============================</li>
+<li>    //   Getters</li>
+<li>    // ==============================</li>
+<li>&nbsp;</li>
+<li>    public String getName() { return name; }</li>
+<li>    public double getX()    { return x;    }</li>
+<li>    public double getY()    { return y;    }</li>
+<li>&nbsp;</li>
+<li>    // بترجع اسم المدينة لما نحاول نطبعها مباشرة</li>
+<li>    @Override</li>
+<li>    public String toString() {</li>
+<li>        return name;</li>
+<li>    }</li>
+<li>}</li>
+</ol>
+      </div>
+      <div class="expl-block">
+  <span class="lines">سطر 6-10 — تعريف الكلاس والحقول (Fields)</span>
+  <p>الكلاس بسيط: اسم <code>name</code> وإحداثيتين <code>x</code> و <code>y</code>. الحقول <code>private</code> عشان محدش يقدر يغيرهم من برّه الكلاس مباشرة (Encapsulation) — لازم يمر بالـ Getters.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 13-17 — الكونستركتور</span>
+  <p>بيستقبل الاسم والإحداثيات وقت إنشاء الـ object، وبيخزنهم في الحقول. <code>this.x = x</code> بتفرّق بين متغير الكونستركتور والحقل اللي ليه نفس الاسم.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 25-29 — الميثود <code>distanceTo()</code> — قلب الكلاس</span>
+  <p>بتحسب المسافة المستقيمة بقانون فيثاغورث: <code>√(dx² + dy²)</code>. القيمة دي هي الـ <b>heuristic function h(n)</b> المستخدمة في A* — كل ما القيمة أصغر، كل ما المدينة أقرب للهدف تخمينياً.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 35-37 — Getters</span>
+  <p>دوال بسيطة بترجع قيمة كل حقل. مكتوبة في سطر واحد لكل واحدة (اختصار مسموح في جافا للدوال البسيطة اللي جسمها سطر واحد).</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 40-43 — <code>toString()</code></span>
+  <p>بتعمل Override للدالة الموروثة من <code>Object</code>، عشان لما نطبع الـ City مباشرة (زي في <code>String.join</code> بتاع المسار) يطبع الاسم مش عنوان الذاكرة الافتراضي.</p>
+</div>
+    </div>
+  </div>
+</div>
+<div class="acc-item">
+  <button class="acc-q" onclick="toggleAcc(this)">
+    <span class="acc-q-num">02</span>
+    <span class="acc-q-text">Road.java <small>كلاس بيانات — بيمثل طريق بين مدينتين</small></span>
+    <span class="acc-icon">+</span>
+  </button>
+  <div class="acc-a">
+    <div class="acc-a-inner">
+      <div class="code-wrap">
+<ol class="code-list">
+<li>package com.mycompany.trafficai;</li>
+<li>&nbsp;</li>
+<li>// كلاس Road بيمثل طريق (ضلع) بيوصل بين مدينتين</li>
+<li>// distance هي طول الطريق الفعلي بالكيلومتر</li>
+<li>// avgVehicleCount و peakHour هما بيانات تاريخية عن الطريق ده،</li>
+<li>// وهنستخدمهم بعدين كمدخلات (features) للشبكة العصبية عشان تتوقع الزحمة</li>
+<li>public class Road {</li>
+<li>&nbsp;</li>
+<li>    private City from;</li>
+<li>    private City to;</li>
+<li>    private double distance;</li>
+<li>    private double avgVehicleCount;</li>
+<li>    private int peakHour;</li>
+<li>&nbsp;</li>
+<li>    // الكونستركتور: بيبني طريق جديد بين مدينتين ببياناته الكاملة</li>
+<li>    public Road(City from, City to, double distance, double avgVehicleCount, int peakHour) {</li>
+<li>        this.from            = from;</li>
+<li>        this.to              = to;</li>
+<li>        this.distance        = distance;</li>
+<li>        this.avgVehicleCount = avgVehicleCount;</li>
+<li>        this.peakHour        = peakHour;</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // ==============================</li>
+<li>    //   Getters</li>
+<li>    // ==============================</li>
+<li>&nbsp;</li>
+<li>    public City getFrom()               { return from;            }</li>
+<li>    public City getTo()                 { return to;               }</li>
+<li>    public double getDistance()         { return distance;         }</li>
+<li>    public double getAvgVehicleCount()  { return avgVehicleCount;  }</li>
+<li>    public int getPeakHour()            { return peakHour;         }</li>
+<li>}</li>
+</ol>
+      </div>
+      <div class="expl-block">
+  <span class="lines">سطر 7-13 — الحقول</span>
+  <p><code>from</code> و <code>to</code> نوعهم City (مش String) عشان نقدر ننده على دواله مباشرة. <code>distance</code> هي المسافة الحقيقية بالكيلومتر. <code>avgVehicleCount</code> و <code>peakHour</code> بيانات تاريخية هنستخدمها كـ <b>features</b> للشبكة العصبية.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 16-22 — الكونستركتور</span>
+  <p>بيبني طريق كامل بكل بياناته دفعة واحدة. لاحظ إن التباعد بين علامات <code>=</code> ده تنسيق (alignment) بس لسهولة القراءة، مش له تأثير على تنفيذ الكود.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 28-32 — Getters</span>
+  <p>دوال جلب لكل حقل، بنفس أسلوب City.java. الميثودز دي هي الطريقة الوحيدة لأي كلاس تاني (زي CityGraph أو TrafficClassifier) يقرأ بيانات الطريق.</p>
+</div>
+    </div>
+  </div>
+</div>
+<div class="acc-item">
+  <button class="acc-q" onclick="toggleAcc(this)">
+    <span class="acc-q-num">03</span>
+    <span class="acc-q-text">CityGraph.java <small>الكلاس المدير — بيحتفظ بكل المدن والطرق</small></span>
+    <span class="acc-icon">+</span>
+  </button>
+  <div class="acc-a">
+    <div class="acc-a-inner">
+      <div class="code-wrap">
+<ol class="code-list">
+<li>package com.mycompany.trafficai;</li>
+<li>&nbsp;</li>
+<li>import java.util.ArrayList;</li>
+<li>import java.util.HashMap;</li>
+<li>import java.util.List;</li>
+<li>import java.util.Map;</li>
+<li>&nbsp;</li>
+<li>// كلاس CityGraph بيمثل شبكة الطرق كلها، وهو الكلاس المدير (زي Hotel)</li>
+<li>// اللي مسؤول عن كل المدن والطرق. المدن والطرق متخزنة في شكل</li>
+<li>// adjacency list (HashMap of Lists)، وفيه كمان ArrayList لعرض</li>
+<li>// وترتيب المدن بالاسم</li>
+<li>public class CityGraph {</li>
+<li>&nbsp;</li>
+<li>    private Map&lt;String, City&gt; cities        = new HashMap&lt;&gt;();</li>
+<li>    private Map&lt;String, List&lt;Road&gt;&gt; adjacency = new HashMap&lt;&gt;();</li>
+<li>    private ArrayList&lt;City&gt; cityList         = new ArrayList&lt;&gt;();</li>
+<li>&nbsp;</li>
+<li>    // =============================</li>
+<li>    //       إضافة مدينة</li>
+<li>    // =============================</li>
+<li>&nbsp;</li>
+<li>    // بتضيف مدينة جديدة للخريطة، وبترمي استثناء لو حد حاول يضيف مدينة فاضية (null)</li>
+<li>    public void addCity(City c) {</li>
+<li>        if (c == null) {</li>
+<li>            throw new IllegalArgumentException(&quot;Cannot add a null city.&quot;);</li>
+<li>        }</li>
+<li>        cities.put(c.getName(), c);</li>
+<li>        adjacency.put(c.getName(), new ArrayList&lt;&gt;());</li>
+<li>        cityList.add(c);</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // =============================</li>
+<li>    //       إضافة طريق</li>
+<li>    // =============================</li>
+<li>&nbsp;</li>
+<li>    // بنضيف الطريق في الاتجاهين لأن الطريق ممكن يتستخدم من أي جهة</li>
+<li>    public void addRoad(City a, City b, double distance, double avgVehicleCount, int peakHour) {</li>
+<li>        adjacency.get(a.getName()).add(new Road(a, b, distance, avgVehicleCount, peakHour));</li>
+<li>        adjacency.get(b.getName()).add(new Road(b, a, distance, avgVehicleCount, peakHour));</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // =============================</li>
+<li>    //       جلب مدينة / طرقها</li>
+<li>    // =============================</li>
+<li>&nbsp;</li>
+<li>    // بترجع المدينة صاحبة الاسم ده، وبترمي RouteAgentException لو مش موجودة</li>
+<li>    public City getCity(String name) throws RouteAgentException {</li>
+<li>        City c = cities.get(name);</li>
+<li>        if (c == null) {</li>
+<li>            throw RouteAgentException.cityNotFound(name);</li>
+<li>        }</li>
+<li>        return c;</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // بترجع كل الطرق الخارجة من مدينة معينة</li>
+<li>    public List&lt;Road&gt; getRoadsFrom(City c) {</li>
+<li>        return adjacency.get(c.getName());</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // =============================</li>
+<li>    //       عرض كل المدن</li>
+<li>    // =============================</li>
+<li>&nbsp;</li>
+<li>    // بتطبع كل أسماء المدن الموجودة على الخريطة</li>
+<li>    public void listAllCities() {</li>
+<li>        System.out.println(&quot;Cities on the map:&quot;);</li>
+<li>        for (City c : cityList) {</li>
+<li>            System.out.println(&quot;  &quot; + c.getName());</li>
+<li>        }</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // =============================</li>
+<li>    //       Selection Sort (بالاسم)</li>
+<li>    // =============================</li>
+<li>&nbsp;</li>
+<li>    // بترتب قائمة المدن أبجدياً بالاسم، وده لازم يتعمل قبل استخدام binarySearchCity</li>
+<li>    public void sortCitiesByName() {</li>
+<li>        for (int i = 0; i &lt; cityList.size() - 1; i++) {</li>
+<li>            int minIndex = i;</li>
+<li>            for (int j = i + 1; j &lt; cityList.size(); j++) {</li>
+<li>                if (cityList.get(j).getName().compareTo(cityList.get(minIndex).getName()) &lt; 0) {</li>
+<li>                    minIndex = j;</li>
+<li>                }</li>
+<li>            }</li>
+<li>            City temp = cityList.get(i);</li>
+<li>            cityList.set(i, cityList.get(minIndex));</li>
+<li>            cityList.set(minIndex, temp);</li>
+<li>        }</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // =============================</li>
+<li>    //       Binary Search (بالاسم)</li>
+<li>    // =============================</li>
+<li>&nbsp;</li>
+<li>    // بتدور على مدينة بالاسم باستخدام binary search، وبترجع -1 لو مش موجودة</li>
+<li>    // (لازم القائمة تكون متترتبة الأول بـ sortCitiesByName)</li>
+<li>    public int binarySearchCity(String name) {</li>
+<li>        int left  = 0;</li>
+<li>        int right = cityList.size() - 1;</li>
+<li>&nbsp;</li>
+<li>        while (left &lt;= right) {</li>
+<li>            int mid = (left + right) / 2;</li>
+<li>            int cmp = cityList.get(mid).getName().compareTo(name);</li>
+<li>&nbsp;</li>
+<li>            if (cmp == 0)</li>
+<li>                return mid;</li>
+<li>            else if (cmp &lt; 0)</li>
+<li>                left = mid + 1;</li>
+<li>            else</li>
+<li>                right = mid - 1;</li>
+<li>        }</li>
+<li>&nbsp;</li>
+<li>        return -1;</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // بترجع المدينة الموجودة عند مكان (index) معين في القائمة المرتبة</li>
+<li>    public City getCityAt(int index) {</li>
+<li>        return cityList.get(index);</li>
+<li>    }</li>
+<li>}</li>
+</ol>
+      </div>
+      <div class="expl-block">
+  <span class="lines">سطر 14-16 — بنية التخزين (Adjacency List)</span>
+  <p><code>cities</code>: HashMap بيربط اسم المدينة بالـ object بتاعها (وصول سريع O(1)). <code>adjacency</code>: HashMap بيربط اسم المدينة بقايمة كل الطرق الخارجة منها — ده تمثيل الجراف كامل. <code>cityList</code>: ArrayList منفصلة بنستخدمها بس للترتيب والـ Binary Search.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 23-30 — <code>addCity()</code></span>
+  <p>بتتأكد الأول إن المدينة مش <code>null</code> (وبترمي <code>IllegalArgumentException</code> جاهزة في جافا لو كانت null)، وبعدين بتضيفها في التلات هياكل: <code>cities</code>، <code>adjacency</code> (بقايمة فاضية هتتملى بعدين)، و <code>cityList</code>.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 37-40 — <code>addRoad()</code></span>
+  <p>بتضيف الطريق <b>مرتين</b>: مرة من a لـ b ومرة من b لـ a. ده عشان الطريق Undirected (تقدر تمشي فيه في الاتجاهين)، فكل مدينة لازم تعرف إن فيه طريق واصلها بالتانية.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 47-53 — <code>getCity()</code> — الرمي بدل الـ null</span>
+  <p>بتدور على المدينة في الـ HashMap، ولو مش موجودة (<code>c == null</code>) بترمي <code>RouteAgentException.cityNotFound(name)</code> بدل ما ترجع null. ده بيمنع أي NullPointerException غامضة بعدين.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 56-58 — <code>getRoadsFrom()</code></span>
+  <p>بترجع قايمة كل الطرق الخارجة من مدينة معينة — دي الدالة اللي خوارزميات البحث بتستخدمها عشان تعرف "من هنا أروح فين".</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 77-89 — <code>sortCitiesByName()</code> — Selection Sort يدوي</span>
+  <p>خوارزمية ترتيب كلاسيكية (مش AI): في كل دورة خارجية <code>i</code>، بندور على أصغر اسم من الباقي (اللوب الداخلي <code>j</code>) ونسجل مكانه في <code>minIndex</code>، وبعد ما نخلص الدور الداخلي كله، بنبدّل (<code>swap</code>) العنصر في <code>i</code> مع أصغر عنصر لقيناه. التعقيد الزمني O(n²).</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 97-114 — <code>binarySearchCity()</code> — Binary Search يدوي</span>
+  <p>بيفترض إن <code>cityList</code> متترتبة (لازم <code>sortCitiesByName()</code> يتنفذ الأول). بيبدأ بمؤشرين <code>left</code> و <code>right</code> على طرفي القايمة، وفي كل خطوة بيحسب النص <code>mid</code> ويقارن اسم المدينة هناك بالاسم المطلوب: لو مطابق يرجع المكان، لو أصغر يبحث في النص اليمين، لو أكبر يبحث في النص الشمال. كل خطوة بتقسم مساحة البحث نص/نص، فالتعقيد O(log n).</p>
+</div>
+    </div>
+  </div>
+</div>
+<div class="acc-item">
+  <button class="acc-q" onclick="toggleAcc(this)">
+    <span class="acc-q-num">04</span>
+    <span class="acc-q-text">RouteAgentException.java <small>استثناء مخصص واحد — بديل CityNotFoundException و PathNotFoundException</small></span>
+    <span class="acc-icon">+</span>
+  </button>
+  <div class="acc-a">
+    <div class="acc-a-inner">
+      <div class="code-wrap">
+<ol class="code-list">
+<li>package com.mycompany.trafficai;</li>
+<li>&nbsp;</li>
+<li>// كلاس RouteAgentException: استثناء مخصص واحد بيغطي الحالتين اللي كانوا</li>
+<li>// كلاسين منفصلين قبل كده (CityNotFoundException و PathNotFoundException).</li>
+<li>// اتدمجوا هنا لأن الاتنين نفس الفكرة بالظبط (مشكلة في الخريطة/المسار)</li>
+<li>// وكانوا بيتكتبوا بنفس الشكل تقريباً، فمفيش داعي لكلاسين منفصلين.</li>
+<li>//</li>
+<li>// بنستخدم static factory methods (cityNotFound / pathNotFound) بدل ما نعمل</li>
+<li>// كونستركتور واحد عام غامض، عشان مكان الاستخدام يفضل واضح ومقروء:</li>
+<li>//   throw RouteAgentException.cityNotFound(name);</li>
+<li>//   throw RouteAgentException.pathNotFound(start, goal);</li>
+<li>public class RouteAgentException extends Exception {</li>
+<li>&nbsp;</li>
+<li>    // الكونستركتور خاص (private) لأن أي حد برّه الكلاس لازم يستخدم</li>
+<li>    // واحدة من الـ factory methods تحت، مش يبني الاستثناء مباشرة</li>
+<li>    private RouteAgentException(String message) {</li>
+<li>        super(message);</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // بترمي استثناء لما مدينة معينة مش موجودة على الخريطة أصلاً</li>
+<li>    public static RouteAgentException cityNotFound(String cityName) {</li>
+<li>        return new RouteAgentException(&quot;City \&quot;&quot; + cityName + &quot;\&quot; was not found on the map.&quot;);</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // بترمي استثناء لما خوارزمية البحث متلاقيش أي طريق بين البداية والهدف</li>
+<li>    // (يعني الهدف مش قابل للوصول أصلاً)</li>
+<li>    public static RouteAgentException pathNotFound(String startCityName, String goalCityName) {</li>
+<li>        return new RouteAgentException(</li>
+<li>                &quot;No path found between \&quot;&quot; + startCityName + &quot;\&quot; and \&quot;&quot; + goalCityName + &quot;\&quot;.&quot;);</li>
+<li>    }</li>
+<li>}</li>
+</ol>
+      </div>
+      <div class="expl-block">
+  <span class="lines">سطر 12 — <code>extends Exception</code></span>
+  <p>بيورّث من <code>Exception</code> المدمجة في جافا، وده بيخليه <b>checked exception</b> — أي دالة بترميه لازم تكتب <code>throws RouteAgentException</code> في توقيعها، وأي حد بينده عليها لازم يمسكه بـ <code>try/catch</code> أو يمرره لفوق.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 16-18 — الكونستركتور الخاص (private)</span>
+  <p><code>private</code> عشان محدش يقدر يبني <code>new RouteAgentException(...)</code> مباشرة من برّه الكلاس — لازم يمر بالـ factory methods تحت، عشان الرسالة تتبني بشكل صحيح ومتسق.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 21-23 — <code>cityNotFound()</code> — Static Factory Method</span>
+  <p>دالة <code>static</code> بترجع Exception جاهز برسالة واضحة زي: <code>City "XYZ" was not found on the map.</code> بتتنادى بـ <code>RouteAgentException.cityNotFound(name)</code> من غير ما تحتاج object من الكلاس أصلاً.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 27-30 — <code>pathNotFound()</code> — Static Factory Method التانية</span>
+  <p>نفس الفكرة، بس لحالة مفيش مسار موجود بين مدينتين. بتاخد اسم البداية والهدف وتبني رسالة توضح المشكلة.</p>
+</div>
+    </div>
+  </div>
+</div>
+<div class="acc-item">
+  <button class="acc-q" onclick="toggleAcc(this)">
+    <span class="acc-q-num">05</span>
+    <span class="acc-q-text">AbstractSearch.java <small>الأب المشترك بين Dijkstra و A* — يمنع تكرار الكود</small></span>
+    <span class="acc-icon">+</span>
+  </button>
+  <div class="acc-a">
+    <div class="acc-a-inner">
+      <div class="code-wrap">
+<ol class="code-list">
+<li>package com.mycompany.trafficai;</li>
+<li>&nbsp;</li>
+<li>import java.util.ArrayList;</li>
+<li>import java.util.Collections;</li>
+<li>import java.util.List;</li>
+<li>import java.util.Map;</li>
+<li>&nbsp;</li>
+<li>// كلاس AbstractSearch هو الأب المشترك بين خوارزميات البحث (Dijkstra و A*)</li>
+<li>// بيحمل الأجزاء المشتركة بينهم عشان نتجنب تكرار نفس الكود مرتين:</li>
+<li>// كلاس Node المساعد اللي بيتحط جوا الـ priority queue، ودالة إعادة بناء المسار</li>
+<li>//</li>
+<li>// ملحوظة: ده كان قبل كده abstract class بيـ implement إنترفيس منفصل اسمه</li>
+<li>// SearchAlgorithm. اتم دمج الإنترفيس هنا لأن عندنا بس خوارزميتين وراثين من</li>
+<li>// الكلاس ده أصلاً، فمفيش داعي لطبقة عقد (contract) منفصلة زيادة — الـ</li>
+<li>// abstract class لوحدها كافية تدّي نفس الـ Polymorphism (كل خوارزمية بتورث</li>
+<li>// منها وتنفّذ findPath و getAlgorithmName بطريقتها الخاصة).</li>
+<li>public abstract class AbstractSearch {</li>
+<li>&nbsp;</li>
+<li>    // كلاس مساعد بسيط بنستخدمه جوا الـ priority queue في الخوارزميتين</li>
+<li>    // في Dijkstra: priority = g(n) (التكلفة الحقيقية بس، من غير أي تخمين)</li>
+<li>    // في A*: priority = f(n) = g(n) + h(n) (التكلفة + الـ heuristic)</li>
+<li>    protected static class Node {</li>
+<li>        City c;</li>
+<li>        double priority;</li>
+<li>&nbsp;</li>
+<li>        Node(City c, double priority) {</li>
+<li>            this.c = c;</li>
+<li>            this.priority = priority;</li>
+<li>        }</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // =============================</li>
+<li>    //       العقد المشترك (كان إنترفيس منفصل)</li>
+<li>    // =============================</li>
+<li>&nbsp;</li>
+<li>    // بتدور على مسار بين مدينة البداية والهدف على الخريطة المعطاة.</li>
+<li>    // التكلفة الفعلية لكل طريق بتتحدد بالاشتراك مع TrafficClassifier</li>
+<li>    // (شوف TrafficClassifier.edgeCost) - وهنا بالظبط نقطة الدمج</li>
+<li>    // (Integration) بين جزء التصنيف وجزء البحث.</li>
+<li>    // بترمي RouteAgentException لو الهدف مش قابل للوصول من البداية</li>
+<li>    public abstract SearchResult findPath(CityGraph graph, City start, City goal,</li>
+<li>                          TrafficClassifier classifier, int hour, int dayType)</li>
+<li>            throws RouteAgentException;</li>
+<li>&nbsp;</li>
+<li>    // بترجع اسم الخوارزمية بشكل قابل للقراءة (بنستخدمه وقت طباعة النتايج)</li>
+<li>    public abstract String getAlgorithmName();</li>
+<li>&nbsp;</li>
+<li>    // =============================</li>
+<li>    //       إعادة بناء المسار</li>
+<li>    // =============================</li>
+<li>&nbsp;</li>
+<li>    // بتعيد بناء المسار الكامل من نقطة البداية للهدف باستخدام خريطة cameFrom</li>
+<li>    // الدالة دي مشتركة بين Dijkstra و A* لأن الاتنين بيبنوا المسار النهائي بنفس الطريقة</li>
+<li>    protected List&lt;String&gt; buildPath(Map&lt;String, String&gt; cameFrom, String start, String goal) {</li>
+<li>        List&lt;String&gt; path = new ArrayList&lt;&gt;();</li>
+<li>&nbsp;</li>
+<li>        String current = goal;</li>
+<li>        path.add(current);</li>
+<li>        while (!current.equals(start)) {</li>
+<li>            current = cameFrom.get(current);</li>
+<li>            if (current == null) {</li>
+<li>                return new ArrayList&lt;&gt;(); // خط دفاع أخير، مفروض متحصلش أصلاً</li>
+<li>            }</li>
+<li>            path.add(current);</li>
+<li>        }</li>
+<li>        Collections.reverse(path);</li>
+<li>        return path;</li>
+<li>    }</li>
+<li>}</li>
+</ol>
+      </div>
+      <div class="expl-block">
+  <span class="lines">سطر 17 — <code>public abstract class</code></span>
+  <p>الكلمة <code>abstract</code> معناها: مينفعش تعمل <code>new AbstractSearch()</code> مباشرة، هو بس أب لكلاسات تانية تورث منه. أي كلاس يرث منه لازم ينفذ كل الدوال الـ abstract الموجودة فيه.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 22-30 — كلاس <code>Node</code> المساعد (Nested Class)</span>
+  <p>كلاس صغير جوا الكلاس الكبير، بيمثل عنصر واحد جوا الـ Priority Queue: مدينة + رقم أولوية. في Dijkstra الأولوية = التكلفة الحقيقية بس، في A* = التكلفة + الـ heuristic. <code>protected</code> عشان يكون متاح للكلاسات الوارثة بس.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 41-46 — الدوال الـ abstract (العقد)</span>
+  <p><code>findPath()</code> و <code>getAlgorithmName()</code> معلنين بس من غير جسم (Body) — أي كلاس وارث (Dijkstra, A*) <b>لازم</b> ينفذهم بطريقته الخاصة. ده اللي بيدّي الـ Polymorphism: الـ Main بيقدر يتعامل مع الاتنين بنفس الشكل.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 54-68 — <code>buildPath()</code> — الكود المشترك</span>
+  <p>بتاخد خريطة <code>cameFrom</code> (كل مدينة جتلها من فين)، وبتمشي بالعكس من الهدف للبداية وهي بتبني القايمة، وفي الآخر <code>Collections.reverse()</code> بتقلب الترتيب عشان يبقى من البداية للهدف. الدالة دي مكتوبة مرة واحدة هنا وبتتستخدم في الاتنين، فمفيش تكرار كود.</p>
+</div>
+    </div>
+  </div>
+</div>
+<div class="acc-item">
+  <button class="acc-q" onclick="toggleAcc(this)">
+    <span class="acc-q-num">06</span>
+    <span class="acc-q-text">SearchResult.java <small>كلاس بيانات — نتيجة عملية بحث واحدة</small></span>
+    <span class="acc-icon">+</span>
+  </button>
+  <div class="acc-a">
+    <div class="acc-a-inner">
+      <div class="code-wrap">
+<ol class="code-list">
+<li>package com.mycompany.trafficai;</li>
+<li>&nbsp;</li>
+<li>import java.util.ArrayList;</li>
+<li>import java.util.List;</li>
+<li>&nbsp;</li>
+<li>// كلاس SearchResult بيحتفظ بنتيجة عملية بحث واحدة: المسار اللي اتلاقى،</li>
+<li>// تكلفته الكلية، عدد العُقد اللي اتفحصت، والوقت اللي البحث استغرقه.</li>
+<li>// بنستخدم النتيجة دي عشان نقارن بين Dijkstra و A* على نفس السيناريو</li>
+<li>public class SearchResult {</li>
+<li>&nbsp;</li>
+<li>    private String algorithmName;</li>
+<li>    private List&lt;String&gt; path = new ArrayList&lt;&gt;();</li>
+<li>    private double totalCost;</li>
+<li>    private int nodesExplored;</li>
+<li>    private long timeTakenNanos;</li>
+<li>&nbsp;</li>
+<li>    // الكونستركتور: بياخد اسم الخوارزمية بس، والباقي بيتحدد أثناء البحث</li>
+<li>    public SearchResult(String algorithmName) {</li>
+<li>        this.algorithmName = algorithmName;</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // ==============================</li>
+<li>    //   Setters (بيتملوا أثناء تنفيذ البحث)</li>
+<li>    // ==============================</li>
+<li>&nbsp;</li>
+<li>    public void setPath(List&lt;String&gt; path)             { this.path = path;                     }</li>
+<li>    public void setTotalCost(double totalCost)          { this.totalCost = totalCost;            }</li>
+<li>    public void setNodesExplored(int nodesExplored)     { this.nodesExplored = nodesExplored;    }</li>
+<li>    public void setTimeTakenNanos(long timeTakenNanos)  { this.timeTakenNanos = timeTakenNanos;  }</li>
+<li>&nbsp;</li>
+<li>    // ==============================</li>
+<li>    //   Getters</li>
+<li>    // ==============================</li>
+<li>&nbsp;</li>
+<li>    public String getAlgorithmName()   { return algorithmName;             }</li>
+<li>    public List&lt;String&gt; getPath()      { return path;                     }</li>
+<li>    public double getTotalCost()       { return totalCost;                }</li>
+<li>    public int getNodesExplored()      { return nodesExplored;            }</li>
+<li>    public long getTimeTakenNanos()    { return timeTakenNanos;           }</li>
+<li>    public double getTimeTakenMillis() { return timeTakenNanos / 1_000_000.0; }</li>
+<li>&nbsp;</li>
+<li>    // ==============================</li>
+<li>    //   دالة مساعدة للعرض</li>
+<li>    // ==============================</li>
+<li>&nbsp;</li>
+<li>    // بتطبع ملخص النتيجة كاملة: المسار، التكلفة، عدد العُقد، والوقت</li>
+<li>    public void printSummary() {</li>
+<li>        System.out.println(algorithmName + &quot;:&quot;);</li>
+<li>        System.out.println(&quot;  Path: &quot; + String.join(&quot; -&gt; &quot;, path));</li>
+<li>        System.out.println(&quot;  Total cost: &quot; + totalCost);</li>
+<li>        System.out.println(&quot;  Nodes explored: &quot; + nodesExplored);</li>
+<li>        System.out.println(&quot;  Time taken: &quot; + getTimeTakenMillis() + &quot; ms&quot;);</li>
+<li>    }</li>
+<li>}</li>
+</ol>
+      </div>
+      <div class="expl-block">
+  <span class="lines">سطر 11-15 — الحقول</span>
+  <p><code>path</code>: قايمة أسماء المدن بالترتيب. <code>totalCost</code>: مجموع تكلفة كل الخطوات. <code>nodesExplored</code>: عدد المرات اللي الخوارزمية فحصت فيها مدينة. <code>timeTakenNanos</code>: الوقت بالنانو ثانية (أدق وحدة قياس وقت متاحة في جافا).</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 18-20 — الكونستركتور</span>
+  <p>بياخد اسم الخوارزمية بس وقت الإنشاء، والباقي بيتملى بعدين أثناء تنفيذ البحث الفعلي عبر الـ Setters.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 26-29 — Setters</span>
+  <p>دوال بتسمح لخوارزميات البحث (Dijkstra/A*) تملأ النتيجة تدريجياً بعد ما تخلص شغلها، بدل ما الكونستركتور ياخد كل حاجة دفعة واحدة (لأن بعض القيم زي عدد العُقد بتتحدد أثناء اللوب مش قبله).</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 40 — <code>getTimeTakenMillis()</code></span>
+  <p>بتحول النانو ثانية لميلي ثانية بالقسمة على مليون، عشان الرقم يبقى مقروء أكتر وقت الطباعة (زي 7.04 ms بدل 7044927 ns).</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 47-53 — <code>printSummary()</code></span>
+  <p>بتطبع كل بيانات النتيجة في شكل منظم: اسم الخوارزمية، المسار (بمسافات <code>String.join(" -> ", path)</code>)، التكلفة، عدد العُقد، والوقت. دي الدالة اللي بتظهر في كل مرة تجرب فيها بحث.</p>
+</div>
+    </div>
+  </div>
+</div>
+<div class="acc-item">
+  <button class="acc-q" onclick="toggleAcc(this)">
+    <span class="acc-q-num">07</span>
+    <span class="acc-q-text">DijkstraSearch.java <small>خوارزمية Dijkstra — بحث أعمى (Uninformed)</small></span>
+    <span class="acc-icon">+</span>
+  </button>
+  <div class="acc-a">
+    <div class="acc-a-inner">
+      <div class="code-wrap">
+<ol class="code-list">
+<li>package com.mycompany.trafficai;</li>
+<li>&nbsp;</li>
+<li>import java.util.Comparator;</li>
+<li>import java.util.HashMap;</li>
+<li>import java.util.Map;</li>
+<li>import java.util.PriorityQueue;</li>
+<li>&nbsp;</li>
+<li>// كلاس DijkstraSearch بينفّذ خوارزمية Dijkstra (Uniform Cost Search)</li>
+<li>// بتدور على أقل تكلفة من نقطة البداية لكل نقطة تانية، من غير ما تستخدم أي تخمين</li>
+<li>// عن اتجاه الهدف، وده بيخليها تفحص عدد عُقد أكتر من A*</li>
+<li>// وارث من AbstractSearch عشان يستخدم نفس Node و buildPath المشتركين مع A*</li>
+<li>public class DijkstraSearch extends AbstractSearch {</li>
+<li>&nbsp;</li>
+<li>    // =============================</li>
+<li>    //       البحث عن المسار</li>
+<li>    // =============================</li>
+<li>&nbsp;</li>
+<li>    // بتدور على أفضل مسار من start لـ goal باستخدام Dijkstra</li>
+<li>    // وبترمي RouteAgentException لو مفيش مسار موجود أصلاً</li>
+<li>    @Override</li>
+<li>    public SearchResult findPath(CityGraph graph, City start, City goal,</li>
+<li>                                  TrafficClassifier classifier, int hour, int dayType)</li>
+<li>            throws RouteAgentException {</li>
+<li>&nbsp;</li>
+<li>        long startTime = System.nanoTime();</li>
+<li>&nbsp;</li>
+<li>        Map&lt;String, Double&gt; costSoFar = new HashMap&lt;&gt;();</li>
+<li>        Map&lt;String, String&gt; cameFrom  = new HashMap&lt;&gt;();</li>
+<li>        PriorityQueue&lt;Node&gt; frontier  = new PriorityQueue&lt;&gt;(Comparator.comparingDouble(n -&gt; n.priority));</li>
+<li>&nbsp;</li>
+<li>        costSoFar.put(start.getName(), 0.0);</li>
+<li>        frontier.add(new Node(start, 0.0));</li>
+<li>&nbsp;</li>
+<li>        int nodesExplored = 0;</li>
+<li>&nbsp;</li>
+<li>        while (!frontier.isEmpty()) {</li>
+<li>            Node current = frontier.poll();</li>
+<li>            nodesExplored++;</li>
+<li>&nbsp;</li>
+<li>            if (current.c.getName().equals(goal.getName())) {</li>
+<li>                break;</li>
+<li>            }</li>
+<li>&nbsp;</li>
+<li>            for (Road r : graph.getRoadsFrom(current.c)) {</li>
+<li>                // هنا بالظبط نقطة دمج التصنيف مع البحث: تكلفة الطريق مش بس</li>
+<li>                // المسافة، دي كمان بتعتمد على توقع الشبكة العصبية للازدحام</li>
+<li>                // (شوف TrafficClassifier.edgeCost)</li>
+<li>                double stepCost = classifier.edgeCost(r, hour, dayType);</li>
+<li>                double newCost = costSoFar.get(current.c.getName()) + stepCost;</li>
+<li>&nbsp;</li>
+<li>                if (!costSoFar.containsKey(r.getTo().getName()) || newCost &lt; costSoFar.get(r.getTo().getName())) {</li>
+<li>                    costSoFar.put(r.getTo().getName(), newCost);</li>
+<li>                    cameFrom.put(r.getTo().getName(), current.c.getName());</li>
+<li>                    // في Dijkstra الـ priority هو التكلفة الحقيقية بس، من غير أي heuristic</li>
+<li>                    frontier.add(new Node(r.getTo(), newCost));</li>
+<li>                }</li>
+<li>            }</li>
+<li>        }</li>
+<li>&nbsp;</li>
+<li>        if (!costSoFar.containsKey(goal.getName())) {</li>
+<li>            throw RouteAgentException.pathNotFound(start.getName(), goal.getName());</li>
+<li>        }</li>
+<li>&nbsp;</li>
+<li>        SearchResult result = new SearchResult(getAlgorithmName());</li>
+<li>        result.setNodesExplored(nodesExplored);</li>
+<li>        result.setTotalCost(costSoFar.get(goal.getName()));</li>
+<li>        result.setPath(buildPath(cameFrom, start.getName(), goal.getName()));</li>
+<li>        result.setTimeTakenNanos(System.nanoTime() - startTime);</li>
+<li>        return result;</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // بترجع اسم الخوارزمية عشان يتطبع في النتايج</li>
+<li>    @Override</li>
+<li>    public String getAlgorithmName() {</li>
+<li>        return &quot;Dijkstra (Uniform Cost Search)&quot;;</li>
+<li>    }</li>
+<li>}</li>
+</ol>
+      </div>
+      <div class="expl-block">
+  <span class="lines">سطر 12 — <code>extends AbstractSearch</code></span>
+  <p>بيورّث كل حاجة من الأب (Node، buildPath)، وبينفّذ الدوال الـ abstract بنفسه.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 25-32 — التجهيز</span>
+  <p><code>costSoFar</code>: أرخص تكلفة معروفة لكل مدينة لحد دلوقتي. <code>cameFrom</code>: مين جاب كل مدينة (عشان نبني المسار بعدين). <code>frontier</code>: الـ Priority Queue اللي بترتب المدن حسب الأولوية تلقائياً. بنبدأ بمدينة البداية بتكلفة 0.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 36-42 — اللوب الرئيسي</span>
+  <p>طول ما فيه مدن في الـ frontier، بناخد اللي عندها أقل تكلفة (<code>poll()</code>)، ونزود عداد العُقد المستكشَفة. لو وصلنا للهدف، <code>break</code> فوراً — مفيش داعي نكمل نفحص باقي الخريطة.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 44-48 — 🔗 نقطة التكامل</span>
+  <p>لكل طريق خارج من المدينة الحالية، بنحسب تكلفته عن طريق <code>classifier.edgeCost(r, hour, dayType)</code> — هنا بالظبط الشبكة العصبية بتدخل في قرار البحث، مش المسافة الجغرافية بس.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 51-56 — تحديث أفضل تكلفة</span>
+  <p>لو المدينة دي أول مرة نوصلها، أو التكلفة الجديدة أرخص من المسجلة، بنحدّث <code>costSoFar</code> و <code>cameFrom</code>، ونضيفها للـ frontier بنفس التكلفة كأولوية (في Dijkstra مفيش heuristic بيتضاف).</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 60-62 — التأكد من وجود مسار</span>
+  <p>لو بعد ما اللوب خلص، الهدف لسه مش موجود في <code>costSoFar</code>، معناه الهدف مش قابل للوصول، فبترمي <code>RouteAgentException.pathNotFound(...)</code>.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 64-69 — بناء النتيجة</span>
+  <p>بيتم إنشاء <code>SearchResult</code> وتعبئته بكل البيانات (العُقد، التكلفة، المسار عن طريق <code>buildPath()</code> الموروثة، والوقت).</p>
+</div>
+    </div>
+  </div>
+</div>
+<div class="acc-item">
+  <button class="acc-q" onclick="toggleAcc(this)">
+    <span class="acc-q-num">08</span>
+    <span class="acc-q-text">AStarSearch.java <small>خوارزمية A* — بحث موجَّه (Informed)</small></span>
+    <span class="acc-icon">+</span>
+  </button>
+  <div class="acc-a">
+    <div class="acc-a-inner">
+      <div class="code-wrap">
+<ol class="code-list">
+<li>package com.mycompany.trafficai;</li>
+<li>&nbsp;</li>
+<li>import java.util.Comparator;</li>
+<li>import java.util.HashMap;</li>
+<li>import java.util.Map;</li>
+<li>import java.util.PriorityQueue;</li>
+<li>&nbsp;</li>
+<li>// كلاس AStarSearch بينفّذ خوارزمية A*</li>
+<li>// شبه Dijkstra بس بتستخدم كمان heuristic function (المسافة المستقيمة للهدف)</li>
+<li>// عشان توجه البحث ناحية الهدف بشكل أذكى، فبتفحص عُقد أقل عادةً</li>
+<li>// وارث من AbstractSearch عشان يستخدم نفس Node و buildPath المشتركين مع Dijkstra</li>
+<li>public class AStarSearch extends AbstractSearch {</li>
+<li>&nbsp;</li>
+<li>    // =============================</li>
+<li>    //       البحث عن المسار</li>
+<li>    // =============================</li>
+<li>&nbsp;</li>
+<li>    // بتدور على أفضل مسار من start لـ goal باستخدام A*</li>
+<li>    // وبترمي RouteAgentException لو مفيش مسار موجود أصلاً</li>
+<li>    @Override</li>
+<li>    public SearchResult findPath(CityGraph graph, City start, City goal,</li>
+<li>                                  TrafficClassifier classifier, int hour, int dayType)</li>
+<li>            throws RouteAgentException {</li>
+<li>&nbsp;</li>
+<li>        long startTime = System.nanoTime();</li>
+<li>&nbsp;</li>
+<li>        Map&lt;String, Double&gt; costSoFar = new HashMap&lt;&gt;();</li>
+<li>        Map&lt;String, String&gt; cameFrom  = new HashMap&lt;&gt;();</li>
+<li>        PriorityQueue&lt;Node&gt; frontier  = new PriorityQueue&lt;&gt;(Comparator.comparingDouble(n -&gt; n.priority));</li>
+<li>&nbsp;</li>
+<li>        costSoFar.put(start.getName(), 0.0);</li>
+<li>        frontier.add(new Node(start, start.distanceTo(goal)));</li>
+<li>&nbsp;</li>
+<li>        int nodesExplored = 0;</li>
+<li>&nbsp;</li>
+<li>        while (!frontier.isEmpty()) {</li>
+<li>            Node current = frontier.poll();</li>
+<li>            nodesExplored++;</li>
+<li>&nbsp;</li>
+<li>            if (current.c.getName().equals(goal.getName())) {</li>
+<li>                break;</li>
+<li>            }</li>
+<li>&nbsp;</li>
+<li>            for (Road r : graph.getRoadsFrom(current.c)) {</li>
+<li>                // نفس نقطة الدمج اللي في Dijkstra: توقع الشبكة العصبية</li>
+<li>                // بيغيّر التكلفة الحقيقية للطريق</li>
+<li>                double stepCost = classifier.edgeCost(r, hour, dayType);</li>
+<li>                double newCost = costSoFar.get(current.c.getName()) + stepCost;</li>
+<li>&nbsp;</li>
+<li>                if (!costSoFar.containsKey(r.getTo().getName()) || newCost &lt; costSoFar.get(r.getTo().getName())) {</li>
+<li>                    costSoFar.put(r.getTo().getName(), newCost);</li>
+<li>                    // في A* الـ priority = التكلفة + heuristic (المسافة المستقيمة للهدف)</li>
+<li>                    double priority = newCost + r.getTo().distanceTo(goal);</li>
+<li>                    cameFrom.put(r.getTo().getName(), current.c.getName());</li>
+<li>                    frontier.add(new Node(r.getTo(), priority));</li>
+<li>                }</li>
+<li>            }</li>
+<li>        }</li>
+<li>&nbsp;</li>
+<li>        if (!costSoFar.containsKey(goal.getName())) {</li>
+<li>            throw RouteAgentException.pathNotFound(start.getName(), goal.getName());</li>
+<li>        }</li>
+<li>&nbsp;</li>
+<li>        SearchResult result = new SearchResult(getAlgorithmName());</li>
+<li>        result.setNodesExplored(nodesExplored);</li>
+<li>        result.setTotalCost(costSoFar.get(goal.getName()));</li>
+<li>        result.setPath(buildPath(cameFrom, start.getName(), goal.getName()));</li>
+<li>        result.setTimeTakenNanos(System.nanoTime() - startTime);</li>
+<li>        return result;</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // بترجع اسم الخوارزمية عشان يتطبع في النتايج</li>
+<li>    @Override</li>
+<li>    public String getAlgorithmName() {</li>
+<li>        return &quot;A* Search&quot;;</li>
+<li>    }</li>
+<li>}</li>
+</ol>
+      </div>
+      <div class="expl-block">
+  <span class="lines">سطر 12 — <code>extends AbstractSearch</code></span>
+  <p>بنفس فكرة Dijkstra بالظبط، وارث من نفس الأب — بيتشارك في Node و buildPath.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 32 — أول فرق عن Dijkstra</span>
+  <p>بدل ما نبدأ الـ frontier بأولوية 0، بنبدأها بـ <code>start.distanceTo(goal)</code> — المسافة المستقيمة (heuristic) من البداية للهدف. ده أول ظهور للـ h(n) في الكود.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 44-48 — 🔗 نفس نقطة التكامل</span>
+  <p>بالظبط زي Dijkstra، تكلفة كل طريق بتتحدد عن طريق <code>classifier.edgeCost()</code> — التكامل شغال في الخوارزميتين بنفس الطريقة.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 52-53 — الفرق الجوهري: حساب الـ priority</span>
+  <p>بدل ما الأولوية = التكلفة بس (زي Dijkstra)، هنا <code>priority = newCost + r.getTo().distanceTo(goal)</code> — يعني f(n) = g(n) + h(n). المدن الأقرب جغرافياً للهدف بتاخد أولوية أعلى فبتتفحص الأول، فالخوارزمية بتتجه للهدف بذكاء بدل ما تفحص كل حاجة بالتساوي.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 60-69 — باقي الكود مطابق لـ Dijkstra</span>
+  <p>التأكد من وجود مسار، وبناء الـ SearchResult — نفس الكود بالظبط، لأن الفرق الوحيد بين الخوارزميتين هو إزاي بيتحسب رقم الأولوية، مش شكل الخوارزمية نفسها.</p>
+</div>
+    </div>
+  </div>
+</div>
+<div class="acc-item">
+  <button class="acc-q" onclick="toggleAcc(this)">
+    <span class="acc-q-num">09</span>
+    <span class="acc-q-text">NeuralNetwork.java <small>شبكة عصبية from scratch — بدون أي مكتبة جاهزة</small></span>
+    <span class="acc-icon">+</span>
+  </button>
+  <div class="acc-a">
+    <div class="acc-a-inner">
+      <div class="code-wrap">
+<ol class="code-list">
+<li>package com.mycompany.trafficai;</li>
+<li>&nbsp;</li>
+<li>import java.util.Random;</li>
+<li>&nbsp;</li>
+<li>// كلاس NeuralNetwork بيمثل شبكة عصبية بسيطة بـ hidden layer واحدة</li>
+<li>// اتكتبت بالكامل يدوي من غير أي مكتبة جاهزة للـ machine learning</li>
+<li>// الشكل العام: مدخلات (inputNodes) -&gt; طبقة مخفية (hiddenNodes) -&gt; مخرجات (outputNodes)</li>
+<li>// دالة التفعيل المستخدمة: sigmoid</li>
+<li>// طريقة التدريب: backpropagation مع gradient descent</li>
+<li>public class NeuralNetwork {</li>
+<li>&nbsp;</li>
+<li>    private int inputNodes;</li>
+<li>    private int hiddenNodes;</li>
+<li>    private int outputNodes;</li>
+<li>    private double learningRate;</li>
+<li>&nbsp;</li>
+<li>    private double[][] weightsInputHidden;</li>
+<li>    private double[][] weightsHiddenOutput;</li>
+<li>    private double[] biasHidden;</li>
+<li>    private double[] biasOutput;</li>
+<li>&nbsp;</li>
+<li>    private Random random = new Random(42); // seed ثابت عشان النتايج تتكرر بنفس الشكل</li>
+<li>&nbsp;</li>
+<li>    // الكونستركتور: بيبني الشبكة بالأحجام المطلوبة ويبدأ الأوزان بقيم عشوائية</li>
+<li>    public NeuralNetwork(int inputNodes, int hiddenNodes, int outputNodes, double learningRate) {</li>
+<li>        this.inputNodes   = inputNodes;</li>
+<li>        this.hiddenNodes  = hiddenNodes;</li>
+<li>        this.outputNodes  = outputNodes;</li>
+<li>        this.learningRate = learningRate;</li>
+<li>&nbsp;</li>
+<li>        weightsInputHidden  = new double[inputNodes][hiddenNodes];</li>
+<li>        weightsHiddenOutput = new double[hiddenNodes][outputNodes];</li>
+<li>        biasHidden          = new double[hiddenNodes];</li>
+<li>        biasOutput          = new double[outputNodes];</li>
+<li>&nbsp;</li>
+<li>        initializeWeights();</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // =============================</li>
+<li>    //       تهيئة الأوزان</li>
+<li>    // =============================</li>
+<li>&nbsp;</li>
+<li>    // بنبدأ بقيم عشوائية صغيرة بين -0.5 و 0.5 للأوزان والـ bias</li>
+<li>    // البداية العشوائية دي مهمة عشان الشبكة تتعلم صح ومتتعلقش في نفس القيم</li>
+<li>    private void initializeWeights() {</li>
+<li>        for (int i = 0; i &lt; inputNodes; i++) {</li>
+<li>            for (int j = 0; j &lt; hiddenNodes; j++) {</li>
+<li>                weightsInputHidden[i][j] = random.nextDouble() - 0.5;</li>
+<li>            }</li>
+<li>        }</li>
+<li>        for (int i = 0; i &lt; hiddenNodes; i++) {</li>
+<li>            for (int j = 0; j &lt; outputNodes; j++) {</li>
+<li>                weightsHiddenOutput[i][j] = random.nextDouble() - 0.5;</li>
+<li>            }</li>
+<li>        }</li>
+<li>        for (int i = 0; i &lt; hiddenNodes; i++) {</li>
+<li>            biasHidden[i] = random.nextDouble() - 0.5;</li>
+<li>        }</li>
+<li>        for (int i = 0; i &lt; outputNodes; i++) {</li>
+<li>            biasOutput[i] = random.nextDouble() - 0.5;</li>
+<li>        }</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // =============================</li>
+<li>    //       دالة التفعيل</li>
+<li>    // =============================</li>
+<li>&nbsp;</li>
+<li>    // دالة sigmoid بتحول أي رقم لقيمة بين 0 و 1</li>
+<li>    // بنستخدمها كدالة تفعيل عشان مخرجات الشبكة تكون في صورة احتمال</li>
+<li>    private double sigmoid(double x) {</li>
+<li>        return 1.0 / (1.0 + Math.exp(-x));</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // مشتقة دالة sigmoid، وبنستخدمها في مرحلة الـ backpropagation</li>
+<li>    // ملحوظة: القيمة الداخلة هنا هي بالفعل ناتج sigmoid مش الرقم الأصلي</li>
+<li>    private double sigmoidDerivative(double sigmoidOutput) {</li>
+<li>        return sigmoidOutput * (1.0 - sigmoidOutput);</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // =============================</li>
+<li>    //       Feed Forward</li>
+<li>    // =============================</li>
+<li>&nbsp;</li>
+<li>    // بتحسب مخرجات الطبقة المخفية من المدخلات (نص الرحلة بس، من المدخلات</li>
+<li>    // للطبقة المخفية). اتفصلت في ميثود لوحدها عشان feedForward() و</li>
+<li>    // trainOneExample() الاتنين محتاجينها بالظبط، فبدل ما نكررها في المكانين</li>
+<li>    // (زي ما كان حاصل قبل كده)، بنستدعيها من مكان واحد.</li>
+<li>    private double[] hiddenLayer(double[] input) {</li>
+<li>        double[] hiddenOutputs = new double[hiddenNodes];</li>
+<li>        for (int j = 0; j &lt; hiddenNodes; j++) {</li>
+<li>            double sum = biasHidden[j];</li>
+<li>            for (int i = 0; i &lt; inputNodes; i++) {</li>
+<li>                sum += input[i] * weightsInputHidden[i][j];</li>
+<li>            }</li>
+<li>            hiddenOutputs[j] = sigmoid(sum);</li>
+<li>        }</li>
+<li>        return hiddenOutputs;</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // بتحسب مخرجات الطبقة النهائية (المخرج الأخير) من مخرجات الطبقة المخفية.</li>
+<li>    // نفس فكرة hiddenLayer: نص تاني من الرحلة، مشترك بردو بين</li>
+<li>    // feedForward() و trainOneExample().</li>
+<li>    private double[] outputLayer(double[] hiddenOutputs) {</li>
+<li>        double[] finalOutputs = new double[outputNodes];</li>
+<li>        for (int k = 0; k &lt; outputNodes; k++) {</li>
+<li>            double sum = biasOutput[k];</li>
+<li>            for (int j = 0; j &lt; hiddenNodes; j++) {</li>
+<li>                sum += hiddenOutputs[j] * weightsHiddenOutput[j][k];</li>
+<li>            }</li>
+<li>            finalOutputs[k] = sigmoid(sum);</li>
+<li>        }</li>
+<li>        return finalOutputs;</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // دي مرحلة الـ forward pass الكاملة: بتاخد المدخلات وتمررها جوا الشبكة</li>
+<li>    // من طبقة المدخلات للطبقة المخفية، وبعدين للمخرجات</li>
+<li>    public double[] feedForward(double[] input) {</li>
+<li>        double[] hiddenOutputs = hiddenLayer(input);</li>
+<li>        return outputLayer(hiddenOutputs);</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // =============================</li>
+<li>    //       تدريب مثال واحد</li>
+<li>    // =============================</li>
+<li>&nbsp;</li>
+<li>    // خطوة تدريب واحدة (على مثال واحد بس) باستخدام backpropagation</li>
+<li>    public void trainOneExample(double[] input, double[] target) {</li>
+<li>        // ---- forward pass: بنحسب المخرجات وبنحتفظ بالقيم الوسيطة ----</li>
+<li>        // (نفس اللي بيحصل جوا feedForward بالظبط، بس هنا لازم نحتفظ</li>
+<li>        // بـ hiddenOutputs كمان عشان نستخدمها في الـ backward pass تحت)</li>
+<li>        double[] hiddenOutputs = hiddenLayer(input);</li>
+<li>        double[] finalOutputs  = outputLayer(hiddenOutputs);</li>
+<li>&nbsp;</li>
+<li>        // ---- backward pass: هنا بيتحسب الخطأ وبيترجع للخلف عشان نعدل الأوزان ----</li>
+<li>        // الخطأ عند طبقة المخرجات</li>
+<li>        double[] outputErrors = new double[outputNodes];</li>
+<li>        for (int k = 0; k &lt; outputNodes; k++) {</li>
+<li>            outputErrors[k] = target[k] - finalOutputs[k];</li>
+<li>        }</li>
+<li>&nbsp;</li>
+<li>        double[] outputDelta = new double[outputNodes];</li>
+<li>        for (int k = 0; k &lt; outputNodes; k++) {</li>
+<li>            outputDelta[k] = outputErrors[k] * sigmoidDerivative(finalOutputs[k]);</li>
+<li>        }</li>
+<li>&nbsp;</li>
+<li>        // بنرجع الخطأ ده للطبقة المخفية عشان نعرف كل نيورون فيها غلط قد إيه</li>
+<li>        double[] hiddenErrors = new double[hiddenNodes];</li>
+<li>        for (int j = 0; j &lt; hiddenNodes; j++) {</li>
+<li>            double sum = 0;</li>
+<li>            for (int k = 0; k &lt; outputNodes; k++) {</li>
+<li>                sum += outputDelta[k] * weightsHiddenOutput[j][k];</li>
+<li>            }</li>
+<li>            hiddenErrors[j] = sum;</li>
+<li>        }</li>
+<li>&nbsp;</li>
+<li>        double[] hiddenDelta = new double[hiddenNodes];</li>
+<li>        for (int j = 0; j &lt; hiddenNodes; j++) {</li>
+<li>            hiddenDelta[j] = hiddenErrors[j] * sigmoidDerivative(hiddenOutputs[j]);</li>
+<li>        }</li>
+<li>&nbsp;</li>
+<li>        // ---- بنعدّل الأوزان بين الطبقة المخفية والمخرجات ----</li>
+<li>        for (int j = 0; j &lt; hiddenNodes; j++) {</li>
+<li>            for (int k = 0; k &lt; outputNodes; k++) {</li>
+<li>                weightsHiddenOutput[j][k] += learningRate * outputDelta[k] * hiddenOutputs[j];</li>
+<li>            }</li>
+<li>        }</li>
+<li>        for (int k = 0; k &lt; outputNodes; k++) {</li>
+<li>            biasOutput[k] += learningRate * outputDelta[k];</li>
+<li>        }</li>
+<li>&nbsp;</li>
+<li>        // ---- بنعدّل الأوزان بين المدخلات والطبقة المخفية ----</li>
+<li>        for (int i = 0; i &lt; inputNodes; i++) {</li>
+<li>            for (int j = 0; j &lt; hiddenNodes; j++) {</li>
+<li>                weightsInputHidden[i][j] += learningRate * hiddenDelta[j] * input[i];</li>
+<li>            }</li>
+<li>        }</li>
+<li>        for (int j = 0; j &lt; hiddenNodes; j++) {</li>
+<li>            biasHidden[j] += learningRate * hiddenDelta[j];</li>
+<li>        }</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // =============================</li>
+<li>    //       تدريب (كل البيانات)</li>
+<li>    // =============================</li>
+<li>&nbsp;</li>
+<li>    // بندرب الشبكة على كل بيانات التدريب لعدد معين من الدورات (epochs)</li>
+<li>    public void train(double[][] inputs, double[][] targets, int epochs) {</li>
+<li>        for (int e = 0; e &lt; epochs; e++) {</li>
+<li>            for (int i = 0; i &lt; inputs.length; i++) {</li>
+<li>                trainOneExample(inputs[i], targets[i]);</li>
+<li>            }</li>
+<li>        }</li>
+<li>    }</li>
+<li>}</li>
+</ol>
+      </div>
+      <div class="expl-block">
+  <span class="lines">سطر 12-20 — الحقول</span>
+  <p><code>inputNodes/hiddenNodes/outputNodes</code>: أحجام الطبقات. <code>weightsInputHidden</code> و <code>weightsHiddenOutput</code>: مصفوفتين ثنائية الأبعاد بتمثل كل الأوزان بين الطبقات. <code>biasHidden/biasOutput</code>: قيمة إضافية لكل نيورون بتدي الشبكة مرونة أكتر (زي الـ c في معادلة y=mx+c).</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 22 — <code>Random random = new Random(42)</code></span>
+  <p>الـ seed الثابت (42) معناه إن كل مرة تشغّل البرنامج، الأرقام "العشوائية" هتطلع بنفس الترتيب بالظبط — مفيد جداً عشان تقدر تكرر نفس النتايج قدام الدكتور.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 25-37 — الكونستركتور</span>
+  <p>بيستقبل أحجام الطبقات ومعدل التعلم، وبيبني كل المصفوفات بالحجم الصحيح، وبينده على <code>initializeWeights()</code> عشان يملأها بقيم بداية.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 45-62 — <code>initializeWeights()</code></span>
+  <p>بتملأ كل الأوزان والـ bias بقيم عشوائية صغيرة بين -0.5 و 0.5. البداية العشوائية مهمة: لو كل الأوزان بدأت بنفس القيمة (زي صفر)، كل النيورونات هتتعلم نفس الحاجة بالظبط ومش هيبقى فيه فايدة من وجود أكتر من نيورون.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 70-72 — <code>sigmoid()</code> — دالة التفعيل</span>
+  <p><code>1 / (1 + e^-x)</code> — بتحول أي رقم (موجب أو سالب، كبير أو صغير) لقيمة بين 0 و1، بحيث تتفسر كاحتمال. لو x كبير جداً القيمة تقرب من 1، لو x سالب جداً تقرب من 0.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 76-78 — <code>sigmoidDerivative()</code></span>
+  <p>مشتقة الدالة، ضرورية رياضياً في مرحلة الـ backpropagation عشان نحسب اتجاه التعديل الصحيح للأوزان. القاعدة الرياضية بسيطة: مشتقة sigmoid = الناتج × (1 - الناتج).</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 88-98 — <code>hiddenLayer()</code></span>
+  <p>بتحسب مخرج كل نيورون في الطبقة المخفية: مجموع (كل مدخل × وزنه) + bias، ثم <code>sigmoid</code>. اتفصلت في دالة منفصلة عشان تتستخدم في مكانين (feedForward و trainOneExample) من غير تكرار الكود.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 103-113 — <code>outputLayer()</code></span>
+  <p>نفس فكرة hiddenLayer بالظبط، بس بتاخد مخرجات الطبقة المخفية كمدخل وتحسب المخرج النهائي.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 117-120 — <code>feedForward()</code> — Forward Pass الكامل</span>
+  <p>بتربط الدالتين اللي فوق: مدخلات → hiddenLayer → outputLayer → المخرج النهائي. دي الدالة اللي بتتستخدم وقت التوقع الفعلي (مش التدريب).</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 127-132 — بداية <code>trainOneExample()</code> — Forward Pass بردو</span>
+  <p>نفس الحسبة اللي في feedForward، بس هنا لازم نحتفظ بـ <code>hiddenOutputs</code> و <code>finalOutputs</code> الاتنين، عشان محتاجينهم في خطوة الـ backward pass تحت.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 136-144 — حساب خطأ طبقة المخرجات</span>
+  <p><code>outputErrors = target - finalOutputs</code> (الفرق بين المتوقع والحقيقي)، وبعدين <code>outputDelta = error × sigmoidDerivative(output)</code> — ده اتجاه ومقدار التعديل المطلوب.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 147-159 — رجوع الخطأ للطبقة المخفية</span>
+  <p>الخطأ في الطبقة المخفية مش مباشر زي المخرجات، فبنحسبه بضرب <code>outputDelta</code> في الأوزان اللي بتوصل كل نيورون مخفي بالمخرج، ونجمعهم. ده جوهر كلمة "Back-propagation" — الخطأ بيترجع للخلف عبر الأوزان.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 161-179 — تحديث الأوزان الفعلي</span>
+  <p>كل وزن بيتعدل بمقدار <code>learningRate × delta × القيمة اللي دخلت فيه</code>. أربع حلقات: أوزان (مخفي→مخرج)، bias المخرج، أوزان (مدخل→مخفي)، bias المخفي. ده تطبيق مباشر لـ Gradient Descent.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 187-193 — <code>train()</code></span>
+  <p>بتكرر <code>trainOneExample()</code> على كل عينة من البيانات، لعدد epochs معين (6000 في مشروعنا). كل تكرار كامل على كل البيانات = epoch واحد.</p>
+</div>
+    </div>
+  </div>
+</div>
+<div class="acc-item">
+  <button class="acc-q" onclick="toggleAcc(this)">
+    <span class="acc-q-num">10</span>
+    <span class="acc-q-text">TrafficClassifier.java <small>بيدّي معنى للشبكة العصبية + نقطة التكامل مع البحث</small></span>
+    <span class="acc-icon">+</span>
+  </button>
+  <div class="acc-a">
+    <div class="acc-a-inner">
+      <div class="code-wrap">
+<ol class="code-list">
+<li>package com.mycompany.trafficai;</li>
+<li>&nbsp;</li>
+<li>import java.util.Random;</li>
+<li>&nbsp;</li>
+<li>// كلاس TrafficClassifier مسؤول عن جزء التصنيف بالكامل في المشروع</li>
+<li>// بيبني بيانات تدريب بسيطة على أساس قاعدة معينة للازدحام،</li>
+<li>// وبيدرب الشبكة العصبية عليها، وبعدين بيستخدمها عشان يقرر</li>
+<li>// هل طريق معين مزدحم في وقت معين ولا لأ</li>
+<li>public class TrafficClassifier {</li>
+<li>&nbsp;</li>
+<li>    private NeuralNetwork network;</li>
+<li>    private Random random = new Random(7);</li>
+<li>    private double trainingAccuracy;</li>
+<li>&nbsp;</li>
+<li>    // الكونستركتور: بيبني شبكة عصبية بـ 3 مدخلات و 6 نيورونات مخفية ومخرج واحد</li>
+<li>    // 3 مدخلات: الساعة (منرملة)، نوع اليوم (0 يوم أسبوع / 1 ويكند)، عدد السيارات (منرمل)</li>
+<li>    // 6 نيورونات في الطبقة المخفية</li>
+<li>    // مخرج واحد: احتمال الازدحام</li>
+<li>    public TrafficClassifier() {</li>
+<li>        network = new NeuralNetwork(3, 6, 1, 0.5);</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // =============================</li>
+<li>    //       تدريب على بيانات صناعية</li>
+<li>    // =============================</li>
+<li>&nbsp;</li>
+<li>    // بنبني بيانات تدريب صناعية (Synthetic Data) وبندرب الشبكة عليها</li>
+<li>    // القاعدة اللي بنعتمد عليها في تحديد التصنيف الصحيح (label) هي:</li>
+<li>    // الطريق بيكون مزدحم لو الساعة الحالية قريبة من ساعة الذروة بتاعته،</li>
+<li>    // واليوم يوم أسبوع (مش ويكند)، ومتوسط عدد السيارات عليه عالي</li>
+<li>    // وبنضيف نسبة بسيطة من العشوائية (noise) عشان البيانات تكون أقرب للواقع</li>
+<li>    public void trainOnSyntheticData() {</li>
+<li>        int sampleCount = 400;</li>
+<li>        double[][] inputs  = new double[sampleCount][3];</li>
+<li>        double[][] targets = new double[sampleCount][1];</li>
+<li>&nbsp;</li>
+<li>        for (int i = 0; i &lt; sampleCount; i++) {</li>
+<li>            int hour = random.nextInt(24);</li>
+<li>            int dayType = random.nextInt(2);</li>
+<li>            double vehicleCount = 200 + random.nextInt(1800); // بين 200 و 2000</li>
+<li>            int peakHour = 6 + random.nextInt(16); // ساعة الذروة الخاصة بالطريق ده في العينة دي</li>
+<li>&nbsp;</li>
+<li>            double normalizedHour = hour / 23.0;</li>
+<li>            double normalizedVehicles = vehicleCount / 2000.0;</li>
+<li>&nbsp;</li>
+<li>            inputs[i][0] = normalizedHour;</li>
+<li>            inputs[i][1] = dayType;</li>
+<li>            inputs[i][2] = normalizedVehicles;</li>
+<li>&nbsp;</li>
+<li>            boolean isCloseToPeak = Math.abs(hour - peakHour) &lt;= 2;</li>
+<li>            boolean isHeavyRoad = vehicleCount &gt; 1100;</li>
+<li>&nbsp;</li>
+<li>            double label;</li>
+<li>            if (isCloseToPeak &amp;&amp; dayType == 0 &amp;&amp; isHeavyRoad) {</li>
+<li>                label = 1.0; // مزدحم</li>
+<li>            } else if (isCloseToPeak &amp;&amp; isHeavyRoad) {</li>
+<li>                label = 0.7; // محتمل يكون مزدحم حتى في الويكند، بتصنيف أخف</li>
+<li>            } else {</li>
+<li>                label = 0.0; // سالك</li>
+<li>            }</li>
+<li>&nbsp;</li>
+<li>            // بنضيف شوية عشوائية (noise) عشان الشبكة متحفظش القاعدة بس وتتعلم فعلاً</li>
+<li>            label += (random.nextDouble() - 0.5) * 0.1;</li>
+<li>            if (label &lt; 0) label = 0;</li>
+<li>            if (label &gt; 1) label = 1;</li>
+<li>&nbsp;</li>
+<li>            targets[i][0] = label;</li>
+<li>        }</li>
+<li>&nbsp;</li>
+<li>        network.train(inputs, targets, 6000);</li>
+<li>        checkAccuracy(inputs, targets, sampleCount);</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // =============================</li>
+<li>    //       تقييم الدقة</li>
+<li>    // =============================</li>
+<li>&nbsp;</li>
+<li>    // تقييم سريع لأداء الشبكة: بنشوف كام مثال من بيانات التدريب</li>
+<li>    // الشبكة قدرت تصنفه صح بعد ما خلصت تدريب (Training Accuracy)</li>
+<li>    private void checkAccuracy(double[][] inputs, double[][] targets, int sampleCount) {</li>
+<li>        int correct = 0;</li>
+<li>        for (int i = 0; i &lt; sampleCount; i++) {</li>
+<li>            double prediction = network.feedForward(inputs[i])[0];</li>
+<li>            boolean predictedCongested = prediction &gt;= 0.5;</li>
+<li>            boolean actualCongested = targets[i][0] &gt;= 0.5;</li>
+<li>            if (predictedCongested == actualCongested) {</li>
+<li>                correct++;</li>
+<li>            }</li>
+<li>        }</li>
+<li>        trainingAccuracy = 100.0 * correct / sampleCount;</li>
+<li>        System.out.println(&quot;Neural network training accuracy: &quot; + trainingAccuracy + &quot;%&quot;);</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // =============================</li>
+<li>    //       توقع الازدحام</li>
+<li>    // =============================</li>
+<li>&nbsp;</li>
+<li>    // بتتوقع هل الطريق ده مزدحم في ساعة ونوع يوم معينين</li>
+<li>    public boolean isCongested(Road r, int hour, int dayType) {</li>
+<li>        double normalizedHour = hour / 23.0;</li>
+<li>        double normalizedVehicles = r.getAvgVehicleCount() / 2000.0;</li>
+<li>&nbsp;</li>
+<li>        double[] input = new double[] { normalizedHour, dayType, normalizedVehicles };</li>
+<li>        double[] output = network.feedForward(input);</li>
+<li>&nbsp;</li>
+<li>        return output[0] &gt;= 0.5;</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // بترجع نسبة دقة التدريب اللي اتحسبت آخر مرة</li>
+<li>    public double getTrainingAccuracy() {</li>
+<li>        return trainingAccuracy;</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // =============================</li>
+<li>    //       حساب تكلفة الطريق (نقطة الدمج - Integration)</li>
+<li>    // =============================</li>
+<li>&nbsp;</li>
+<li>    // الطريق المزدحم تكلفته بتزيد بنسبة 80% فوق المسافة الحقيقية</li>
+<li>    private static final double CONGESTION_PENALTY_FACTOR = 1.8;</li>
+<li>&nbsp;</li>
+<li>    // ده أهم ميثود في المشروع كله: هنا بالظبط توقع الشبكة العصبية بيغيّر</li>
+<li>    // فعلياً قرار البحث. لو التصنيف توقع إن الطريق مزدحم، تكلفته بتزيد،</li>
+<li>    // وبالتالي خوارزميات البحث (Dijkstra / A*) بتحاول تتجنبه لما تدور على</li>
+<li>    // أفضل مسار.</li>
+<li>    //</li>
+<li>    // ملحوظة: ده كان قبل كده كلاس منفصل اسمه TrafficCostCalculator، اتنقل</li>
+<li>    // هنا لأنه كان كلاس بميثود static واحدة بس، ومنطقياً هو جزء من مسؤولية</li>
+<li>    // الـ Classifier نفسه (هو اللي بيحوّل قرار &quot;مزدحم/سالك&quot; لرقم فعلي).</li>
+<li>    public double edgeCost(Road r, int hour, int dayType) {</li>
+<li>        boolean congested = isCongested(r, hour, dayType);</li>
+<li>&nbsp;</li>
+<li>        if (congested) {</li>
+<li>            return r.getDistance() * CONGESTION_PENALTY_FACTOR;</li>
+<li>        }</li>
+<li>        return r.getDistance();</li>
+<li>    }</li>
+<li>}</li>
+</ol>
+      </div>
+      <div class="expl-block">
+  <span class="lines">سطر 11-13 — الحقول</span>
+  <p><code>network</code>: الشبكة العصبية اللي هيستخدمها. <code>random</code>: بـ seed=7 (مختلف عن seed الشبكة 42) عشان توليد بيانات التدريب. <code>trainingAccuracy</code>: هتتخزن بعد التدريب عشان نطبعها ونستخدمها في التقييم.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 19-21 — الكونستركتور</span>
+  <p>بيبني شبكة بـ 3 مدخلات (ساعة، نوع يوم، عدد سيارات)، 6 نيورونات مخفية، مخرج واحد (احتمال الازدحام)، ومعدل تعلم 0.5.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 32-48 — توليد بيانات صناعية — الجزء الأول</span>
+  <p>400 عينة، كل عينة بتولّد ساعة عشوائية، نوع يوم عشوائي، عدد سيارات عشوائي (200-2000)، وساعة ذروة عشوائية للطريق ده. بعدين بيتم <b>تطبيع (Normalization)</b> الساعة والعدد للمدى [0,1] عشان الشبكة تتعلم أحسن (أرقام كبيرة بتتعامل الشبكة معاها بصعوبة).</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 50-60 — قاعدة تحديد الـ Label</span>
+  <p>لو الساعة قريبة من ساعة الذروة (فرق ≤ 2) + يوم شغل + عدد سيارات عالي (>1100) → مزدحم (label=1.0). لو قريب من الذروة وعدد سيارات عالي بس في الويكند → تصنيف أخف (0.7). غير كده → سالك (0.0).</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 62-67 — إضافة الـ Noise</span>
+  <p>بنضيف رقم عشوائي صغير (±0.05) على الـ label، ونتأكد إنه يفضل بين 0 و1. الهدف: الشبكة تتعلم <b>نمط</b> مش تحفظ قاعدة رياضية جامدة 100% — ده اللي بيخلي دقة التدريب 86.25% مش 100%، وده مقصود.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 70-71 — التدريب الفعلي</span>
+  <p><code>network.train(inputs, targets, 6000)</code> — 6000 epoch على الـ 400 عينة. بعدها مباشرة بنستدعي <code>checkAccuracy()</code> لتقييم الأداء.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 80-92 — <code>checkAccuracy()</code></span>
+  <p>بتمر على كل عينة تدريب، وتقارن توقع الشبكة (<code>prediction >= 0.5</code>) بالـ label الحقيقي. عدد المطابقات ÷ العدد الكلي × 100 = نسبة الدقة، وبتتطبع للمستخدم.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 99-107 — <code>isCongested()</code> — الاستخدام الفعلي للشبكة</span>
+  <p>بتاخد طريق وساعة ونوع يوم، وتطبّع نفس القيم اللي اتدربت عليها الشبكة، وتبني مصفوفة مدخلات، وتستدعي <code>feedForward()</code>. لو المخرج ≥ 0.5 يبقى مزدحم.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 119 — <code>CONGESTION_PENALTY_FACTOR = 1.8</code></span>
+  <p>ثابت (constant) بـ <code>static final</code> — قيمة معروفة ومتفق عليها مسبقاً، الطريق المزدحم تكلفته تزيد 80% فوق الأصل. اسمه واضح ومقروء بدل ما نكتب الرقم 1.8 مباشرة في المعادلة (Magic Number).</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 129-135 — <code>edgeCost()</code> — نقطة التكامل الحقيقية</span>
+  <p>بتستدعي <code>isCongested()</code> الأول، ولو النتيجة true، بترجع <code>r.getDistance() × 1.8</code>، غير كده بترجع المسافة العادية. الرقم ده هو اللي بيدخل مباشرة في حسابات Dijkstra و A* كـ "تكلفة الخطوة".</p>
+</div>
+    </div>
+  </div>
+</div>
+<div class="acc-item">
+  <button class="acc-q" onclick="toggleAcc(this)">
+    <span class="acc-q-num">11</span>
+    <span class="acc-q-text">Main.java <small>نقطة التشغيل — قائمة Console بالـ Scanner</small></span>
+    <span class="acc-icon">+</span>
+  </button>
+  <div class="acc-a">
+    <div class="acc-a-inner">
+      <div class="code-wrap">
+<ol class="code-list">
+<li>package com.mycompany.trafficai;</li>
+<li>&nbsp;</li>
+<li>import java.util.InputMismatchException;</li>
+<li>import java.util.List;</li>
+<li>import java.util.Scanner;</li>
+<li>&nbsp;</li>
+<li>// كلاس Main هو نقطة تشغيل البرنامج، وفيه قائمة Console بسيطة بالـ Scanner</li>
+<li>// بتخلي المستخدم يشغّل كل أجزاء المشروع (البحث، التصنيف، المقارنة، والتكامل)</li>
+<li>public class Main {</li>
+<li>&nbsp;</li>
+<li>    public static void main(String[] args) {</li>
+<li>&nbsp;</li>
+<li>        Scanner input = new Scanner(System.in);</li>
+<li>&nbsp;</li>
+<li>        // بنبني الخريطة الأول، وبعدين بندرب الشبكة العصبية قبل أي حاجة تانية</li>
+<li>        CityGraph graph = buildMap();</li>
+<li>        TrafficClassifier classifier = new TrafficClassifier();</li>
+<li>        classifier.trainOnSyntheticData();</li>
+<li>&nbsp;</li>
+<li>        AbstractSearch dijkstra = new DijkstraSearch();</li>
+<li>        AbstractSearch aStar    = new AStarSearch();</li>
+<li>&nbsp;</li>
+<li>        // بنرتب المدن مرة واحدة الأول عشان الـ binary search والعرض يشتغلوا صح</li>
+<li>        graph.sortCitiesByName();</li>
+<li>&nbsp;</li>
+<li>        while (true) {</li>
+<li>            System.out.println(&quot;\n=== Smart Route Agent ===&quot;);</li>
+<li>            System.out.println(&quot;1. List All Cities&quot;);</li>
+<li>            System.out.println(&quot;2. Search City (Binary Search)&quot;);</li>
+<li>            System.out.println(&quot;3. Show Congestion Status for a City&#x27;s Roads&quot;);</li>
+<li>            System.out.println(&quot;4. Find Route - Dijkstra&quot;);</li>
+<li>            System.out.println(&quot;5. Find Route - A*&quot;);</li>
+<li>            System.out.println(&quot;6. Compare Dijkstra vs A*&quot;);</li>
+<li>            System.out.println(&quot;7. Run Integration Demo (Rush Hour vs Quiet Hour)&quot;);</li>
+<li>            System.out.println(&quot;8. Exit&quot;);</li>
+<li>&nbsp;</li>
+<li>            int choice = -1;</li>
+<li>&nbsp;</li>
+<li>            // بنتعامل مع أي إدخال مش رقم في قائمة الاختيارات</li>
+<li>            try {</li>
+<li>                choice = input.nextInt();</li>
+<li>                input.nextLine();</li>
+<li>            } catch (InputMismatchException e) {</li>
+<li>                System.out.println(&quot;Invalid input! Please enter a number.&quot;);</li>
+<li>                input.nextLine(); // بنفضّي الإدخال الغلط</li>
+<li>                continue;</li>
+<li>            }</li>
+<li>&nbsp;</li>
+<li>            if (choice == 1) {</li>
+<li>                graph.listAllCities();</li>
+<li>&nbsp;</li>
+<li>            } else if (choice == 2) {</li>
+<li>                System.out.print(&quot;City name: &quot;);</li>
+<li>                String name = input.nextLine();</li>
+<li>                int index = graph.binarySearchCity(name);</li>
+<li>                if (index == -1) {</li>
+<li>                    System.out.println(&quot;Error: City \&quot;&quot; + name + &quot;\&quot; was not found on the map.&quot;);</li>
+<li>                } else {</li>
+<li>                    System.out.println(&quot;Found: &quot; + graph.getCityAt(index).getName());</li>
+<li>                }</li>
+<li>&nbsp;</li>
+<li>            } else if (choice == 3) {</li>
+<li>                try {</li>
+<li>                    System.out.print(&quot;City name: &quot;);</li>
+<li>                    String name = input.nextLine();</li>
+<li>                    System.out.print(&quot;Hour (0-23): &quot;);</li>
+<li>                    int hour = input.nextInt();</li>
+<li>                    System.out.print(&quot;Day type (0 = weekday, 1 = weekend): &quot;);</li>
+<li>                    int dayType = input.nextInt();</li>
+<li>&nbsp;</li>
+<li>                    City c = graph.getCity(name);</li>
+<li>                    showCongestion(graph, classifier, c, hour, dayType);</li>
+<li>&nbsp;</li>
+<li>                } catch (RouteAgentException e) {</li>
+<li>                    System.out.println(&quot;Error: &quot; + e.getMessage());</li>
+<li>                } catch (InputMismatchException e) {</li>
+<li>                    System.out.println(&quot;Please enter valid numbers for hour and day type.&quot;);</li>
+<li>                    input.nextLine();</li>
+<li>                }</li>
+<li>&nbsp;</li>
+<li>            } else if (choice == 4) {</li>
+<li>                runSingleSearch(graph, classifier, dijkstra, input);</li>
+<li>&nbsp;</li>
+<li>            } else if (choice == 5) {</li>
+<li>                runSingleSearch(graph, classifier, aStar, input);</li>
+<li>&nbsp;</li>
+<li>            } else if (choice == 6) {</li>
+<li>                runComparison(graph, classifier, dijkstra, aStar, input);</li>
+<li>&nbsp;</li>
+<li>            } else if (choice == 7) {</li>
+<li>                runDemo(graph, classifier);</li>
+<li>&nbsp;</li>
+<li>            } else if (choice == 8) {</li>
+<li>                System.out.println(&quot;Goodbye!&quot;);</li>
+<li>                break;</li>
+<li>&nbsp;</li>
+<li>            } else {</li>
+<li>                System.out.println(&quot;Invalid choice! Please select 1-8.&quot;);</li>
+<li>            }</li>
+<li>        }</li>
+<li>&nbsp;</li>
+<li>        input.close();</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // =============================</li>
+<li>    //       أفعال القائمة</li>
+<li>    // =============================</li>
+<li>&nbsp;</li>
+<li>    // بتشغّل خوارزمية بحث واحدة (Dijkstra أو A*) على مدخلات المستخدم وتطبع النتيجة</li>
+<li>    private static void runSingleSearch(CityGraph graph, TrafficClassifier classifier,</li>
+<li>                                         AbstractSearch algorithm, Scanner input) {</li>
+<li>        try {</li>
+<li>            System.out.print(&quot;From city: &quot;);</li>
+<li>            String from = input.nextLine();</li>
+<li>            System.out.print(&quot;To city: &quot;);</li>
+<li>            String to = input.nextLine();</li>
+<li>            System.out.print(&quot;Hour (0-23): &quot;);</li>
+<li>            int hour = input.nextInt();</li>
+<li>            System.out.print(&quot;Day type (0 = weekday, 1 = weekend): &quot;);</li>
+<li>            int dayType = input.nextInt();</li>
+<li>            input.nextLine();</li>
+<li>&nbsp;</li>
+<li>            City start = graph.getCity(from);</li>
+<li>            City goal  = graph.getCity(to);</li>
+<li>&nbsp;</li>
+<li>            SearchResult result = algorithm.findPath(graph, start, goal, classifier, hour, dayType);</li>
+<li>            result.printSummary();</li>
+<li>&nbsp;</li>
+<li>        } catch (RouteAgentException e) {</li>
+<li>            System.out.println(&quot;Error: &quot; + e.getMessage());</li>
+<li>        } catch (InputMismatchException e) {</li>
+<li>            System.out.println(&quot;Please enter valid numbers for hour and day type.&quot;);</li>
+<li>            input.nextLine();</li>
+<li>        }</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // بتشغّل الخوارزميتين مع بعض على نفس السيناريو وتقارن بينهم</li>
+<li>    // (عدد العُقد المستكشَفة، الوقت، وتكلفة المسار)</li>
+<li>    private static void runComparison(CityGraph graph, TrafficClassifier classifier,</li>
+<li>                                       AbstractSearch dijkstra, AbstractSearch aStar, Scanner input) {</li>
+<li>        try {</li>
+<li>            System.out.print(&quot;From city: &quot;);</li>
+<li>            String from = input.nextLine();</li>
+<li>            System.out.print(&quot;To city: &quot;);</li>
+<li>            String to = input.nextLine();</li>
+<li>            System.out.print(&quot;Hour (0-23): &quot;);</li>
+<li>            int hour = input.nextInt();</li>
+<li>            System.out.print(&quot;Day type (0 = weekday, 1 = weekend): &quot;);</li>
+<li>            int dayType = input.nextInt();</li>
+<li>            input.nextLine();</li>
+<li>&nbsp;</li>
+<li>            City start = graph.getCity(from);</li>
+<li>            City goal  = graph.getCity(to);</li>
+<li>&nbsp;</li>
+<li>            SearchResult dijkstraResult = dijkstra.findPath(graph, start, goal, classifier, hour, dayType);</li>
+<li>            SearchResult aStarResult    = aStar.findPath(graph, start, goal, classifier, hour, dayType);</li>
+<li>&nbsp;</li>
+<li>            dijkstraResult.printSummary();</li>
+<li>            aStarResult.printSummary();</li>
+<li>&nbsp;</li>
+<li>            System.out.println(&quot;Comparison:&quot;);</li>
+<li>            System.out.println(&quot;  Nodes explored -&gt; Dijkstra: &quot; + dijkstraResult.getNodesExplored() +</li>
+<li>                    &quot;   A*: &quot; + aStarResult.getNodesExplored());</li>
+<li>            System.out.println(&quot;  Time taken (ms) -&gt; Dijkstra: &quot; + dijkstraResult.getTimeTakenMillis() +</li>
+<li>                    &quot;   A*: &quot; + aStarResult.getTimeTakenMillis());</li>
+<li>            System.out.println(&quot;  Path cost -&gt; Dijkstra: &quot; + dijkstraResult.getTotalCost() +</li>
+<li>                    &quot;   A*: &quot; + aStarResult.getTotalCost());</li>
+<li>&nbsp;</li>
+<li>        } catch (RouteAgentException e) {</li>
+<li>            System.out.println(&quot;Error: &quot; + e.getMessage());</li>
+<li>        } catch (InputMismatchException e) {</li>
+<li>            System.out.println(&quot;Please enter valid numbers for hour and day type.&quot;);</li>
+<li>            input.nextLine();</li>
+<li>        }</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // نفس الرحلة (القاهرة -&gt; المنصورة) في وقتين مختلفين: ده أوضح دليل</li>
+<li>    // على إن التصنيف (توقع الازدحام) فعلاً بيغيّر قرار البحث (متطلب التكامل)</li>
+<li>    private static void runDemo(CityGraph graph, TrafficClassifier classifier) {</li>
+<li>        try {</li>
+<li>            City cairo    = graph.getCity(&quot;Cairo&quot;);</li>
+<li>            City mansoura = graph.getCity(&quot;Mansoura&quot;);</li>
+<li>&nbsp;</li>
+<li>            System.out.println(&quot;--- Rush hour (8 AM, weekday) ---&quot;);</li>
+<li>            SearchResult rushHour = new AStarSearch().findPath(graph, cairo, mansoura, classifier, 8, 0);</li>
+<li>            rushHour.printSummary();</li>
+<li>&nbsp;</li>
+<li>            System.out.println(&quot;\n--- Quiet hour (2 AM, weekday) ---&quot;);</li>
+<li>            SearchResult quietHour = new AStarSearch().findPath(graph, cairo, mansoura, classifier, 2, 0);</li>
+<li>            quietHour.printSummary();</li>
+<li>&nbsp;</li>
+<li>        } catch (RouteAgentException e) {</li>
+<li>            System.out.println(&quot;Error: &quot; + e.getMessage());</li>
+<li>        }</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // بتطبع حالة الازدحام المتوقعة لكل الطرق الخارجة من مدينة معينة</li>
+<li>    private static void showCongestion(CityGraph graph, TrafficClassifier classifier,</li>
+<li>                                                City c, int hour, int dayType) {</li>
+<li>        System.out.println(&quot;Congestion predictions for roads leaving &quot; + c.getName() + &quot;:&quot;);</li>
+<li>        for (Road r : graph.getRoadsFrom(c)) {</li>
+<li>            boolean congested = classifier.isCongested(r, hour, dayType);</li>
+<li>            System.out.println(&quot;  &quot; + r.getFrom().getName() + &quot; -&gt; &quot; + r.getTo().getName() +</li>
+<li>                    &quot; : &quot; + (congested ? &quot;CONGESTED&quot; : &quot;clear&quot;));</li>
+<li>        }</li>
+<li>    }</li>
+<li>&nbsp;</li>
+<li>    // =============================</li>
+<li>    //       الخريطة الافتراضية</li>
+<li>    // =============================</li>
+<li>&nbsp;</li>
+<li>    // بتبني خريطة صغيرة من 10 مدن مصرية متوصلة بطرق</li>
+<li>    // الإحداثيات مبسطة (مش إحداثيات GPS حقيقية) بس عشان نضمن إن</li>
+<li>    // الـ heuristic المستخدم في A* يفضل متوافق مع مسافات الطرق الفعلية</li>
+<li>    private static CityGraph buildMap() {</li>
+<li>        CityGraph graph = new CityGraph();</li>
+<li>&nbsp;</li>
+<li>        City cairo      = new City(&quot;Cairo&quot;, 200, 150);</li>
+<li>        City giza       = new City(&quot;Giza&quot;, 190, 145);</li>
+<li>        City alexandria = new City(&quot;Alexandria&quot;, 50, 300);</li>
+<li>        City tanta      = new City(&quot;Tanta&quot;, 120, 250);</li>
+<li>        City mansoura   = new City(&quot;Mansoura&quot;, 160, 280);</li>
+<li>        City zagazig    = new City(&quot;Zagazig&quot;, 220, 220);</li>
+<li>        City ismailia   = new City(&quot;Ismailia&quot;, 280, 200);</li>
+<li>        City suez       = new City(&quot;Suez&quot;, 300, 150);</li>
+<li>        City fayoum     = new City(&quot;Fayoum&quot;, 150, 80);</li>
+<li>        City beniSuef   = new City(&quot;BeniSuef&quot;, 170, 20);</li>
+<li>&nbsp;</li>
+<li>        graph.addCity(cairo);</li>
+<li>        graph.addCity(giza);</li>
+<li>        graph.addCity(alexandria);</li>
+<li>        graph.addCity(tanta);</li>
+<li>        graph.addCity(mansoura);</li>
+<li>        graph.addCity(zagazig);</li>
+<li>        graph.addCity(ismailia);</li>
+<li>        graph.addCity(suez);</li>
+<li>        graph.addCity(fayoum);</li>
+<li>        graph.addCity(beniSuef);</li>
+<li>&nbsp;</li>
+<li>        // الطرق: المسافة (كم)، متوسط عدد السيارات، ساعة الذروة</li>
+<li>        graph.addRoad(cairo, giza, 11, 1600, 8);</li>
+<li>        graph.addRoad(cairo, fayoum, 86, 900, 17);</li>
+<li>        graph.addRoad(cairo, zagazig, 73, 1700, 8);</li>
+<li>        graph.addRoad(cairo, tanta, 128, 1000, 7);</li>
+<li>        graph.addRoad(cairo, beniSuef, 133, 700, 16);</li>
+<li>        graph.addRoad(alexandria, tanta, 86, 1300, 18);</li>
+<li>        graph.addRoad(tanta, mansoura, 50, 950, 8);</li>
+<li>        graph.addRoad(tanta, zagazig, 104, 850, 9);</li>
+<li>        graph.addRoad(mansoura, zagazig, 85, 780, 9);</li>
+<li>        graph.addRoad(zagazig, ismailia, 63, 600, 8);</li>
+<li>        graph.addRoad(ismailia, suez, 54, 500, 17);</li>
+<li>        graph.addRoad(fayoum, beniSuef, 63, 400, 12);</li>
+<li>&nbsp;</li>
+<li>        return graph;</li>
+<li>    }</li>
+<li>}</li>
+</ol>
+      </div>
+      <div class="expl-block">
+  <span class="lines">سطر 13-18 — التجهيز الأولي</span>
+  <p>بنفتح <code>Scanner</code> لقراءة إدخال المستخدم، وننده على <code>buildMap()</code> لبناء الخريطة، ونعمل <code>TrafficClassifier</code> وندربه فوراً بـ <code>trainOnSyntheticData()</code> — ده بيحصل <b>مرة واحدة بس</b> عند بداية البرنامج، مش كل مرة يعمل بحث.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 20-24 — تجهيز الخوارزميتين والترتيب</span>
+  <p>بننشئ Object من <code>DijkstraSearch</code> و <code>AStarSearch</code> ونخزنهم كـ <code>AbstractSearch</code> (ده الـ Polymorphism فعلياً). وبعدين <code>sortCitiesByName()</code> مرة واحدة عشان الـ Binary Search يشتغل صح بعد كده.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 26-47 — اللوب الرئيسي واختيار المستخدم</span>
+  <p><code>while(true)</code> بيطبع القائمة ويستنى رقم من المستخدم. الـ <code>try/catch</code> حوالين <code>input.nextInt()</code> بيمسك لو المستخدم كتب حاجة مش رقم (زي حرف)، ويعمل <code>continue</code> يرجع يطبع القائمة تاني من غير كراش.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 49-99 — التفريع (if/else if) حسب اختيار المستخدم</span>
+  <p>كل اختيار (1 لـ 8) بينده على دالة أو كود مختلف: عرض المدن، البحث الثنائي (اختيار 2 بيستخدم <code>binarySearchCity</code> مباشرة)، عرض الازدحام، البحث بـ Dijkstra أو A*، المقارنة، الـ Demo، أو الخروج بـ <code>break</code>.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 110-135 — <code>runSingleSearch()</code></span>
+  <p>بتاخد أي خوارزمية (Dijkstra أو A*) كـ <code>AbstractSearch algorithm</code> — بفضل الـ Polymorphism، نفس الدالة دي شغالة مع الاتنين من غير ما تعرف تفاصيلهم. بتقرأ من/لـ/ساعة/نوع يوم، وتستدعي <code>algorithm.findPath()</code> وتطبع النتيجة.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 139-175 — <code>runComparison()</code></span>
+  <p>بتشغّل <b>الاتنين</b> (Dijkstra و A*) على نفس المدخلات بالظبط، وتطبع نتيجة كل واحدة، وبعدين سطر مقارنة صريح: عدد العُقد، الوقت، والتكلفة جنب بعض. ده الكود اللي بيحقق متطلب رقم 2 (المقارنة).</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 179-195 — <code>runDemo()</code> — أهم دالة للتكامل</span>
+  <p>بتاخد القاهرة والمنصورة كمدينتين ثابتتين، وتشغّل A* عليهم مرتين: مرة الساعة 8 صباحاً (وقت ذروة)، ومرة الساعة 2 فجراً (وقت هادي). النتيجتين المختلفتين (مسارين مختلفين لنفس الرحلة) هي الدليل العملي على التكامل.</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 198-206 — <code>showCongestion()</code></span>
+  <p>بتاخد مدينة معينة، وتمر على كل الطرق الخارجة منها، وتسأل <code>classifier.isCongested()</code> عن كل واحد، وتطبع الحالة (CONGESTED أو clear).</p>
+</div>
+<div class="expl-block">
+  <span class="lines">سطر 215-255 — <code>buildMap()</code> — بيانات الخريطة</span>
+  <p>بتبني 10 مدن مصرية بإحداثيات تقريبية (مش GPS حقيقي، بس نسبياً منطقية عشان الـ heuristic في A* يفضل معقول)، وتضيفهم للخريطة، وبعدين تضيف 12 طريق بينهم، كل طريق بمسافته الحقيقية ومتوسط عدد سياراته وساعة ذروته.</p>
+</div>
+    </div>
+  </div>
+</div>
+</div></div></section><!-- ======================= ROADMAP ======================= -->
+<section id="roadmap">
+  <div class="card">
+    <div class="section-head">
+      <span class="eyebrow">Study Roadmap</span>
+      <h2>خطة المذاكرة — إزاي تذاكر المشروع من الصفر</h2>
+      <p>روتماب مرتب بالأولوية: ابدأ من فوق ونزّل، كل خطوة مبنية على اللي قبلها.</p>
+    </div>
+    <div class="journey-path">
+      <div class="j-step active">
+        <div class="j-node">1</div>
+        <div class="j-body">
+          <b>افهم الفكرة العامة الأول (من غير كود)</b>
+          <p>قبل ما تفتح أي كلاس، اتأكد إنك تقدر تقول الجملتين دول من دماغك: "عندنا خريطة مدن، شبكة عصبية بتتوقع الزحمة، والتوقع ده بيغيّر تكلفة الطرق فخوارزميات البحث بتتجنب الطريق المزدحم". لو مش قادر تقولها بسهولة، ارجع لتبويب "نظرة عامة".</p>
+        </div>
+      </div>
+      <div class="j-step active">
+        <div class="j-node">2</div>
+        <div class="j-body">
+          <b>افهم تمثيل الخريطة (City, Road, CityGraph)</b>
+          <p>دي أسهل حتة في المشروع، ابدأ بيها عشان تبني ثقة. ركّز على: إزاي الـ Adjacency List شغالة (HashMap of Lists)، وليه بنضيف الطريق مرتين في addRoad.</p>
+          <ul>
+            <li>جرب ترسم على ورقة 4 مدن ببعض طرق، وارسم الـ HashMap اللي هيتبني منهم</li>
+          </ul>
+        </div>
+      </div>
+      <div class="j-step active">
+        <div class="j-node">3</div>
+        <div class="j-body">
+          <b>افهم فكرة خوارزميات البحث قبل الكود (مفاهيمياً)</b>
+          <p>افهم الفرق بين Uninformed و Informed search بمثال بسيط (زي مثال البوصلة اللي في تبويب المتطلبات) قبل ما تبص على كود Dijkstra أو A* أصلاً.</p>
+        </div>
+      </div>
+      <div class="j-step active">
+        <div class="j-node">4</div>
+        <div class="j-body">
+          <b>اقرا AbstractSearch الأول، بعدين Dijkstra، بعدين A*</b>
+          <p>الترتيب ده مهم لأن AbstractSearch هو الأساس اللي الاتنين مبنيين عليه. لما توصل لـ A*، ركّز بس على السطر اللي بيحسب <code>priority = newCost + heuristic</code> — ده الفرق الوحيد عن Dijkstra.</p>
+        </div>
+      </div>
+      <div class="j-step active">
+        <div class="j-node">5</div>
+        <div class="j-body">
+          <b>افهم الشبكة العصبية بالترتيب ده بالظبط</b>
+          <p>الترتيب مهم جداً هنا عشان ميختلطش عليك:</p>
+          <ul>
+            <li>أولاً: إيه هو sigmoid وليه بنستخدمه (تحويل أي رقم لاحتمال بين 0 و1)</li>
+            <li>ثانياً: Forward Pass — إزاي المدخلات بتتحول لمخرج (hiddenLayer ثم outputLayer)</li>
+            <li>ثالثاً: مفهوم الخطأ (Error) — الفرق بين المتوقع والحقيقي</li>
+            <li>رابعاً: Backpropagation — إزاي الخطأ بيرجع للخلف ويعدّل الأوزان (مش لازم تحفظ المعادلات، بس افهم الفكرة: كل وزن ساهم في الخطأ بمقدار معين، فبيتعدل بمقدار متناسب)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="j-step active">
+        <div class="j-node">6</div>
+        <div class="j-body">
+          <b>افهم TrafficClassifier: البيانات الصناعية وليه فيها Noise</b>
+          <p>ركّز على: القاعدة اللي بتحدد الـ label (قريب من الذروة + يوم شغل + سيارات كتير = مزدحم)، وليه بنضيف رقم عشوائي بسيط عليها (عشان الشبكة تتعلم نمط مش تحفظ قاعدة).</p>
+        </div>
+      </div>
+      <div class="j-step active">
+        <div class="j-node">7</div>
+        <div class="j-body">
+          <b>احفظ نقطة التكامل عن ظهر قلب</b>
+          <p><code>TrafficClassifier.edgeCost()</code> — ده أهم سطر كود في المشروع كله بالنسبة للمناقشة. لازم تقدر تشرحه من غير ما تبص على الكود: "لو الشبكة توقعت زحمة، تكلفة الطريق تتضاعف ×1.8 قبل ما تدخل لحساب البحث".</p>
+        </div>
+      </div>
+      <div class="j-step active">
+        <div class="j-node">8</div>
+        <div class="j-body">
+          <b>شغّل المشروع بنفسك وجرب كل الخيارات</b>
+          <p>افتح الـ terminal وشغّل المشروع فعلياً (الأوامر موجودة تحت)، وجرب كل الاختيارات من 1 لـ 8. خصوصاً اختيار 7 (Integration Demo) — شوف بعينك إزاي المسار بيتغير حسب الوقت.</p>
+        </div>
+      </div>
+      <div class="j-step active">
+        <div class="j-node">9</div>
+        <div class="j-body">
+          <b>اكتب مناقشة النتائج بنفسك (متطلب رقم 5)</b>
+          <p>ده الجزء اللي محدش هيعمله غيرك. اكتب فقرة قصيرة (نص صفحة كفاية) بترد على: ليه A* أسرع، هل دقة 86% كويسة وليه، وإيه حدود المشروع.</p>
+        </div>
+      </div>
+      <div class="j-step active">
+        <div class="j-node">10</div>
+        <div class="j-body">
+          <b>راجع الأسئلة المتوقعة (تبويب النصايح)</b>
+          <p>آخر خطوة قبل المناقشة: اقرا الأسئلة والإجابات الجاهزة في تبويب "نصايح ومناقشة"، وجرب تجاوب عليها من دماغك من غير ما تبص على الإجابة الأول.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-head">
+      <span class="eyebrow">Checklist</span>
+      <h2>لازم تعرفها "عن ظهر قلب" قبل المناقشة</h2>
+    </div>
+    <ul class="checklist">
+      <li>الفرق بين Dijkstra و A* في جملة واحدة (A* عنده heuristic بيوجهه للهدف، Dijkstra بيفحص بالتساوي)</li>
+      <li>بنية الشبكة العصبية بالأرقام: 3 مدخلات → 6 مخفية → 1 مخرج</li>
+      <li>السطر اللي بيحصل فيه التكامل بالظبط: <code>TrafficClassifier.edgeCost()</code> وعامل الضرب 1.8</li>
+      <li>أرقام الـ Integration Demo: 178.0 وقت الذروة (طريق طنطا) مقابل 158.0 وقت الهدوء (طريق الزقازيق)</li>
+      <li>دقة التدريب: 86.25%، وليه مش 100% (وجود noise متعمد)</li>
+      <li>ليه فيه Exception مخصص بدل null (يمنع NullPointerException غامضة)</li>
+      <li>الفرق بين Selection Sort/Binary Search (زيادة عن المطلوب) والمتطلبات الأساسية الخمسة</li>
+      <li>إزاي تشغّل المشروع بنفسك من الـ terminal من غير ما تتلخبط</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="section-head">
+      <span class="eyebrow">Run it yourself</span>
+      <h2>تشغيل المشروع</h2>
+    </div>
+    <div class="code-wrap" style="max-height:none;">
+<ol class="code-list">
+<li>javac -d bin $(find src -name "*.java")</li>
+<li>java -cp bin com.mycompany.trafficai.Main</li>
+</ol>
+    </div>
+    <div class="note info" style="margin-top:14px;">
+      <span class="ic">💡</span>
+      <span>لو الدكتور طلب يشوف المشروع شغال قدامه، ابدأ باختيار <b>7 (Integration Demo)</b> — ده أقوى دليل بصري على التكامل من غير ما تحتاج تكتب أي مدخلات.</span>
+    </div>
+  </div>
+</section>
+<!-- ======================= TIPS ======================= -->
+<section id="tips">
+  <div class="card">
+    <div class="section-head">
+      <span class="eyebrow">Expected Q&A</span>
+      <h2>أسئلة متوقعة من الدكتور + إجابات جاهزة</h2>
+      <p>جرب تجاوب من دماغك الأول قبل ما تقرا الإجابة.</p>
+    </div>
+    <div class="qa-list">
+      <div class="qa-item">
+        <div class="qa-q">❓ ليه استخدمت Dijkstra و A* بالذات، مش خوارزميتين تانيين؟</div>
+        <div class="qa-a">لأنهم بيمثلوا النوعين الأساسيين في البحث: Uninformed (Dijkstra، بيفحص بالتساوي) و Informed (A*، بيستخدم heuristic). ده بيوضح فهمي للفرق الجوهري بين النوعين، مش بس تطبيق خوارزميتين عشوائيتين.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">❓ هل A* دايماً هيدّي نفس النتيجة زي Dijkstra؟</div>
+        <div class="qa-a">أيوه، طالما الـ heuristic "admissible" (يعني متبالغش في تقدير المسافة المتبقية — المسافة المستقيمة دايماً أقل من أو تساوي المسافة الحقيقية على الطريق). في مشروعنا الاتنين وصلوا لنفس التكلفة 178.0 في الـ Demo، فرق A* إنه فحص عُقد أقل بكتير.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">❓ الشبكة العصبية اتدربت على إيه بالظبط؟ ليه مش على بيانات حقيقية؟</div>
+        <div class="qa-a">اتدربت على 400 عينة بيانات صناعية (Synthetic) اتولدت برمجياً بقاعدة بسيطة + noise عشوائي. استخدمنا بيانات صناعية لأن مفيش بيانات ازدحام مروري حقيقية متاحة لنا للمدن دي، فده حل عملي شائع في المشاريع التعليمية لما البيانات الحقيقية مش متاحة.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">❓ إيه الفرق بين التصنيف (Classification) والبحث (Search) هنا، وليه محتاجين الاتنين؟</div>
+        <div class="qa-a">البحث بيحل مشكلة "أفضل مسار" لو التكلفة معروفة ثابتة. لكن التكلفة الحقيقية في الواقع بتتغير حسب الوقت (زحمة)، والتصنيف هو اللي بيقدر "يقرأ" الموقف الحالي (ساعة، يوم، عدد سيارات) ويحول ده لتوقع. من غير التصنيف، البحث هيفضل يشتغل على تكلفة ثابتة مش واقعية.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">❓ ليه معامل الضرب 1.8 بالذات؟</div>
+        <div class="qa-a">قيمة اخترناها كتقدير معقول (الطريق المزدحم بياخد وقت/جهد أكبر بـ80% تقريباً من المعتاد). مينفعش تدّعي إنها مبنية على بيانات حقيقية دقيقة — هي قيمة توضيحية (Illustrative) لإظهار مبدأ التكامل، ومقدار الزيادة نفسه قابل للتعديل حسب الحاجة.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">❓ لو حبيت تضيف مدينة جديدة، هعمل إيه؟</div>
+        <div class="qa-a">أضيف City جديدة في buildMap()، وأنده على graph.addCity()، وبعدين أربطها بطرق موجودة عن طريق graph.addRoad() مع بيانات المسافة وعدد السيارات وساعة الذروة. الكود مصمم عشان يستوعب أي عدد مدن من غير تعديل في باقي الكلاسات.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">❓ إيه أكبر نقطة ضعف أو قصور في المشروع؟</div>
+        <div class="qa-a">كن صريح هنا، دي بتدي انطباع كويس: البيانات صناعية مش حقيقية، الخريطة صغيرة (10 مدن بس)، والازدحام بيتحدد بعاملين بس (وقت + عدد سيارات) من غير عوامل تانية مؤثرة زي الطقس أو الحوادث. دي حدود واقعية لمشروع تعليمي في وقت محدود، مش عيوب برمجية.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-head">
+      <span class="eyebrow">Practical Tips</span>
+      <h2>نصايح عملية للمناقشة</h2>
+    </div>
+    <div class="grid grid-2">
+      <div class="sub-card">
+        <h4>🎯 ابدأ بالـ Integration Demo</h4>
+        <p>لو قدرت تختار من فين تبدأ، ابدأ بتشغيل اختيار 7 وتوريه للدكتور مباشرة. صورة واحدة (مسار مختلف لنفس الرحلة) بتوضح "التكامل" أحسن من أي شرح كلامي.</p>
+      </div>
+      <div class="sub-card">
+        <h4>🗣️ اتكلم بجمل قصيرة وواثقة</h4>
+        <p>لو اتسألت سؤال ومش متأكد 100%، قول اللي متأكد منه بثقة وقول "ده حد فهمي" للباقي، بدل ما تحاول تخمن إجابة كاملة وتتلخبط.</p>
+      </div>
+      <div class="sub-card">
+        <h4>⚠️ متدّعيش حاجة مش عملتها</h4>
+        <p>لو الدكتور سأل عن حاجة مش موجودة فعلياً (زي بيانات حقيقية، أو خوارزمية تالتة)، قول بصراحة "ده مش موجود، بس ممكن نضيفه لو حبينا بـ..." بدل ما تحاول تقنعه إنه موجود.</p>
+      </div>
+      <div class="sub-card">
+        <h4>📏 اعرف الأرقام المهمة برا حفظ</h4>
+        <p>11 كلاس، 670 سطر كود، 400 عينة تدريب، 6000 epoch، دقة 86.25%، معامل ازدحام 1.8×. الأرقام دي بتدي انطباع إنك فاهم مشروعك مش بس ناقله.</p>
+      </div>
+      <div class="sub-card">
+        <h4>🔍 لو سألك "اشرحلي السطر ده"</h4>
+        <p>ارجع لتبويب "الكود بالتفصيل"، افتح الكلاس المطلوب، ولاقي الشرح جنب رقم السطر. اتمرن على كذا كلاس مختلف قبل المناقشة عشان متتفاجئش.</p>
+      </div>
+      <div class="sub-card">
+        <h4>💬 خليك جاهز لسؤال "ليه كده مش كده"</h4>
+        <p>معظم أسئلة الدكاترة مش "إيه اللي عملته" لأ "ليه اخترت كده". راجع تبويب "شرح المشروع" → "قرارات تصميمية مهمة" كويس.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="note tip">
+    <span class="ic">🌟</span>
+    <span>آخر نصيحة: الملف ده مرجع للمذاكرة، مش نص تحفظه كلمة كلمة. الهدف إنك تفهم المشروع لدرجة إنك تقدر تشرحه بكلامك انت من غير ما تبص على حاجة. لو وصلت للمرحلة دي، أي سؤال هيجيلك هتقدر تتعامل معاه.</span>
+  </div>
+</section>
+
+</main>
+</div>
+</div>
+
+<footer>
+  دليل مذاكرة داخلي — مشروع Smart Route Agent — ذكاء اصطناعي، كلية العلوم، جامعة الإسكندرية
+</footer>
+
+<button id="devFab" onclick="DevModal.open()" title="معاينة على جهاز مختلف">📂</button>
+
+<div id="devModalOverlay" onclick="if(event.target===this) DevModal.close()">
+  <div id="devModal">
+    <h3 style="color:var(--accent);">اختار وضع العرض اللي عايزه</h3>
+    <p>عاين الملف زي ما هيبان على أي جهاز</p>
+    <div class="dev-options">
+      <button class="dev-btn" onclick="DevModal.select('auto')">
+        <span class="dev-ico">🖥</span>
+        <div class="dev-txt"><h4>Auto (Responsive)</h4></div>
+      </button>
+      <button class="dev-btn" onclick="DevModal.select('mobile')">
+        <span class="dev-ico">📱</span>
+        <div class="dev-txt"><h4>Mobile</h4></div>
+      </button>
+      <button class="dev-btn" onclick="DevModal.select('tablet')">
+        <span class="dev-ico">📲</span>
+        <div class="dev-txt"><h4>Tablet</h4></div>
+      </button>
+      <button class="dev-btn" onclick="DevModal.select('laptop')">
+        <span class="dev-ico">💻</span>
+        <div class="dev-txt"><h4>Laptop</h4></div>
+      </button>
+    </div>
+    <button class="dev-close" onclick="DevModal.close()">إغلاق ✕</button>
+  </div>
+</div>
+
+<script>
+// ---- تبديل التابات ----
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('main section').forEach(s => s.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+// ---- الوضع الليلي/النهاري ----
+const html = document.documentElement;
+const themeSwitch = document.getElementById('themeSwitch');
+const themeThumb = document.getElementById('themeThumb');
+function applyTheme(t){
+  html.setAttribute('data-theme', t);
+  themeThumb.textContent = t === 'dark' ? '🌙' : '☀️';
+  try{ localStorage.setItem('sra-theme', t); }catch(e){}
+}
+let savedTheme = 'dark';
+try{ savedTheme = localStorage.getItem('sra-theme') || 'dark'; }catch(e){}
+applyTheme(savedTheme);
+themeSwitch.addEventListener('click', () => {
+  const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+});
+
+// ---- حجم الخط ----
+let fsScale = 1;
+try{ fsScale = parseFloat(localStorage.getItem('sra-fs')) || 1; }catch(e){}
+function applyFs(){
+  document.documentElement.style.setProperty('--fs-scale', fsScale);
+  try{ localStorage.setItem('sra-fs', fsScale); }catch(e){}
+}
+applyFs();
+document.getElementById('fsPlus').addEventListener('click', () => { fsScale = Math.min(1.25, fsScale + 0.05); applyFs(); });
+document.getElementById('fsMinus').addEventListener('click', () => { fsScale = Math.max(0.85, fsScale - 0.05); applyFs(); });
+
+// ---- معاينة الأجهزة (Auto / Mobile / Tablet / Laptop) ----
+const RESPONSIVE_VIEWPORT = 'width=device-width, initial-scale=1.0';
+const TABLET_VIEWPORT = 'width=768';
+const DESKTOP_VIEWPORT = 'width=900';
+const viewportMeta = document.getElementById('viewportMeta');
+
+function applyDevice(mode){
+  document.body.classList.remove('device-mobile','device-tablet','device-laptop','device-auto');
+  if(mode === 'mobile'){
+    document.body.classList.add('device-mobile');
+    viewportMeta.setAttribute('content', RESPONSIVE_VIEWPORT);
+  } else if(mode === 'tablet'){
+    document.body.classList.add('device-tablet');
+    viewportMeta.setAttribute('content', TABLET_VIEWPORT);
+  } else if(mode === 'laptop'){
+    document.body.classList.add('device-laptop');
+    viewportMeta.setAttribute('content', DESKTOP_VIEWPORT);
+  } else {
+    document.body.classList.add('device-auto');
+    viewportMeta.setAttribute('content', RESPONSIVE_VIEWPORT);
+  }
+  try{ localStorage.setItem('sra-device', mode); }catch(e){}
+}
+
+var DevModal = (function(){
+  function el(){ return document.getElementById('devModalOverlay'); }
+  function open(){ el().classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function close(){ el().classList.remove('open'); document.body.style.overflow = ''; }
+  function select(value){ applyDevice(value); close(); }
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
+  return { open: open, close: close, select: select };
+})();
+
+let savedDevice = 'auto';
+try{ savedDevice = localStorage.getItem('sra-device') || 'auto'; }catch(e){}
+applyDevice(savedDevice);
+
+// ---- أكورديون الكود ----
+function toggleAcc(btn){
+  const item = btn.closest('.acc-item');
+  const answer = item.querySelector('.acc-a');
+  const isOpen = item.classList.contains('open');
+  // اقفل كل الباقي (اختياري: سيبها تتفتح مع بعض لو عايز تقارن كلاسين)
+  if(isOpen){
+    item.classList.remove('open');
+    answer.style.maxHeight = null;
+  } else {
+    item.classList.add('open');
+    answer.style.maxHeight = answer.scrollHeight + 'px';
+  }
+}
+</script>
+</body>
+</html>
